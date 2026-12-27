@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>איך בונים דשבורד כזה עם Claude</title>
+<meta name="description" content="מה מחליטים לפני שמתחילים, הודעה אחת שמדביקים ומקבלים דף שעובד, ואיך ממשיכים משם.">
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:Karantina;font-weight:700;font-display:swap;src:url(a/karantina-he.woff2);unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:Karantina;font-weight:700;font-display:swap;src:url(a/karantina-la.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:Assistant;font-weight:400 800;font-display:swap;src:url(a/assistant-he.woff2);unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:Assistant;font-weight:400 800;font-display:swap;src:url(a/assistant-la.woff2);unicode-range:U+0000-00FF}
+:root{color-scheme:light;--ink:#1c2340;--sky:#8ed0f4;--orange:#ff5a0a;--teal:#12807d;--gold:#f3bd3a;--red:#c42f45;--navy:#1d3f7a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:18px/1.6 Assistant,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Karantina,Assistant,Arial,sans-serif;font-weight:700;margin:0;text-wrap:balance}
+h1{font-size:clamp(58px,11vw,128px);line-height:.86}
+h2{font-size:clamp(42px,6.4vw,72px);line-height:.95}
+h3{font-size:32px;line-height:1.05}
+p{margin:0 0 14px;max-width:62ch}ul,ol{margin:0;padding-inline-start:22px}li{margin-bottom:10px}
+img{display:block;max-width:100%;height:auto}
+.in{width:min(1120px,100% - 36px);margin-inline:auto}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+button,.btn{font:700 18px/1.2 Assistant,Arial,sans-serif;min-height:48px;padding:12px 22px;border:0;border-radius:12px;background:var(--orange);color:#1c0d02;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+
+/* פתיחה: הרחוב ביום */
+.hero{background:linear-gradient(#5fb6ec,#a8dcf7 55%,#ffe9c4);overflow:hidden}
+.top{display:flex;justify-content:space-between;align-items:center;padding-block:14px;font-weight:700}
+.top a{color:inherit;text-decoration:none;display:flex;align-items:center;gap:9px}.top svg{width:34px;height:34px}
+.hero .txt{padding-block:clamp(14px,4vw,44px) 26px}
+.hero p{font-size:20px;margin-top:20px}
+.street{position:relative;aspect-ratio:8/3;width:max(100%,900px);background:center/100% 100%}
+.street img{width:100%;height:100%}
+.street b{position:absolute;top:27%;height:6.2%;display:grid;place-items:center;color:#fff;font:700 clamp(23px,2.7vw,46px)/1 Karantina,Arial,sans-serif;white-space:nowrap}
+.walk{overflow-x:auto;scrollbar-width:none;direction:ltr}.walk b{direction:rtl}
+
+/* סוכך של חנות פותח כל חלק */
+section{position:relative;padding-bottom:clamp(44px,7vw,84px)}
+section::before{content:"";display:block;height:62px;margin-bottom:clamp(26px,4vw,46px);background:repeating-linear-gradient(90deg,var(--c) 0 44px,#fff 44px 88px);-webkit-mask:linear-gradient(#000 0 0) top/100% 40px no-repeat,radial-gradient(circle 22px at 22px 0,#000 97%,#0000) bottom/44px 22px repeat-x;mask:linear-gradient(#000 0 0) top/100% 40px no-repeat,radial-gradient(circle 22px at 22px 0,#000 97%,#0000) bottom/44px 22px repeat-x;filter:drop-shadow(0 5px 4px #0003)}
+.get{--c:var(--orange);background:#fff3d6}.s1{--c:var(--teal);background:#d3f0ea}.s2{--c:var(--red);background:#ffdfe0}.s3{--c:#a8720a;background:#ffe49a}
+.sign{display:inline-block;background:var(--c);color:#fff;font:700 28px/1 Karantina,Arial,sans-serif;padding:7px 16px 8px;border-radius:7px;margin-bottom:12px}
+h2+p,h2+.two{margin-top:20px}
+
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px}
+.box{background:#fff;border-radius:18px;padding:22px}.box p:last-child{margin:0}
+.box h3{margin-bottom:8px}
+.yes{background:var(--orange);color:#1c0d02}
+.shots{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,23%);gap:clamp(10px,2vw,22px);align-items:end;margin-top:30px}
+.shots img{border-radius:14px;box-shadow:0 14px 34px #1c234040;width:100%}
+.cap{font-size:16px;margin-top:12px}
+
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px;margin:22px 0 34px;padding:0;list-style:none}
+.tiles li{display:grid;grid-template-columns:86px 1fr;gap:14px;align-items:center;background:#fff;border-radius:18px;padding:14px 16px;margin:0;line-height:1.35}
+.tiles img{width:86px;height:86px;object-fit:contain}.tiles h3{margin-bottom:3px}
+.tiles .shop{width:86px;height:86px;border-radius:12px;background:#8ed0f4 url(a/street-day-on.webp) 58.2% 74%/560px auto}
+.try{background:var(--teal);color:#fff;border-radius:18px;padding:24px;margin-bottom:34px}.try h3{margin-bottom:8px}.try p{margin:0;max-width:75ch}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:22px;margin-top:16px}
+.rules p{margin:0;font-size:18px}.rules strong{display:block;font-size:21px;line-height:1.25;margin-bottom:4px}
+
+.msg{background:var(--ink);color:#fff;border-radius:20px;overflow:hidden;margin:22px 0 30px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding:14px 18px;background:#2b3460}.bar h3{font-size:30px}
+.msg pre{margin:0;padding:20px 18px;white-space:pre-wrap;overflow-wrap:anywhere;font:16.5px/1.65 Assistant,Arial,sans-serif}
+mark{background:var(--gold);color:var(--ink);border-radius:5px;padding:0 5px;font-weight:700}
+.after{list-style:none;padding:0;counter-reset:n;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px;margin-top:14px}
+.after li{counter-increment:n;background:#fff;border-radius:18px;padding:18px 20px;margin:0}.after li::before{content:counter(n);display:block;font:700 52px/.9 Karantina,Arial,sans-serif;color:var(--red)}
+details{margin-top:28px}summary{cursor:pointer;font-weight:700;font-size:19px;min-height:44px;padding-block:8px}
+.key{background:var(--ink);color:#fff;border-radius:18px;padding:24px;margin-top:22px}.key p{margin:0;font-size:20px;max-width:none}
+
+/* הרחוב: משקיעה ללילה */
+.how{--c:var(--navy);background:linear-gradient(#e8798a,#ffb978 46%,#ffdba4);overflow:hidden;padding-bottom:0;transition:background-color .4s}
+.how .cols{columns:2 320px;column-gap:44px;margin:20px 0 26px}.how li{break-inside:avoid}
+.sky{padding-top:18px}.sky[data-t=day]{background:linear-gradient(#5fb6ec,#ffe9c4)}.sky[data-t=dusk]{background:linear-gradient(#5a4b8d,#e07a7d 55%,#ffc27a)}.sky[data-t=night]{background:linear-gradient(#0b1536,#2c3e7c)}
+.pick{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:16px}
+.pick button{background:#fff;color:var(--ink)}.pick button[aria-pressed=true]{background:var(--gold)}
+
+.end{background:var(--orange);color:#1c0d02;padding:clamp(40px,7vw,80px) 0}
+.end .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:30px;align-items:center}
+.end img{border-radius:18px;width:min(100%,330px);margin-inline:auto}.end p{font-size:21px;margin-top:16px}
+.end .btn{background:#1c0d02;color:#fff;margin:6px 0 0 8px}
+@media(max-width:600px){section::before{height:50px}.shots{grid-template-columns:minmax(0,1fr)}.shots img+img{width:68%;margin-inline:auto}.bar button{width:100%}}
+</style></head><body>
+
+<div class="hero">
+ <header class="top in"><a href="https://roshinovic.co.il"><svg viewBox="96 112 304 290" xmlns="http://www.w3.org/2000/svg"
+     aria-hidden="true">
+  
+  <g stroke-linecap="round" fill="none">
+    <g stroke="#2e2e33" stroke-width="30">
+      <line x1="150" y1="150" x2="150" y2="362"/>
+      <line x1="214" y1="150" x2="214" y2="362"/>
+      <line x1="278" y1="150" x2="278" y2="362"/>
+      <line x1="342" y1="150" x2="342" y2="362"/>
+    </g>
+    <line x1="118" y1="378" x2="378" y2="136" stroke="#c2261a" stroke-width="32"/>
+  </g>
+</svg>
+רושינוביץ</a></header>
+ <div class="txt in">
+  <h1>איך בונים דשבורד כזה עם Claude</h1>
+  <p>בסרטון ראיתם רחוב עם חנויות, ומתחתיו מה שמחכה לי, העוקבים, מה שעולה בקרוב, מה שבהכנה, וכמה נשאר בכל כלי. זה דף אחד, ובניתי אותו עם Claude.</p>
+  <p style="margin-top:0">במדריך הזה: מה מחליטים לפני שמתחילים, הודעה אחת שמדביקים ומקבלים דף שעובד, ואיך ממשיכים משם.</p>
+ </div>
+ <div class="walk" id="walk"><div class="street" id="s0"><img src="a/street-day-on.webp" alt="רחוב מצויר עם חנויות. על השלטים: מנכ&quot;ל, קופירייטר, הפקה, המפעל, בקרה ולקוחות" width="2000" height="750"></div></div>
+</div>
+
+<section class="get"><div class="in">
+ <h2>מה תקבלו מההודעה, ומה לא</h2>
+ <div class="two">
+  <div class="box yes"><h3>תקבלו</h3><p>דף אחד בעיצוב של ערב, עם שורת חנויות מצוירות ואריחים. את הנתונים ממלאים בתוך הדף, ומה שעבר את המועד מסומן באדום.</p></div>
+  <div class="box"><h3>לא תקבלו</h3><p>את הרחוב התלת-ממדי מהסרטון. התמונות שלו הן עבודה נפרדת, ובסוף המדריך כתוב איך עשינו אותן.</p></div>
+  <div class="box"><h3>לא כלול</h3><p>חיבור אוטומטי לנתונים. זה צעד שני, למי שרוצה.</p></div>
+ </div>
+ <div class="shots"><img src="a/result-desk.webp" width="1265" height="1114" loading="lazy" alt="הדף שיצא מההודעה, במחשב: ארבע חנויות מצוירות ומתחתיהן חמישה אריחים"><img src="a/result-phone.webp" width="375" height="812" loading="lazy" alt="אותו דף בטלפון"></div>
+ <p class="cap">זה הדף שיצא לנו מההודעה, בניסיון אחד. הנתונים בו הם דוגמה, ואצלכם הוא יכול לצאת קצת אחרת.</p>
+</div></section>
+
+<section class="s1"><div class="in">
+ <span class="sign">שלב 1</span><h2>מחליטים אילו אריחים</h2>
+ <p>דשבורד טוב מתחיל משאלות, לא מעיצוב. כל אריח עונה על שאלה אחת שאתם שואלים את עצמכם כל יום.</p>
+ <p>ככה זה נראה אצלי:</p>
+ <ul class="tiles">
+  <li><img src="a/bell.webp" alt=""><div><h3>מה מחכה לי</h3>מה לא יזוז בלעדיי?</div></li>
+  <li><img src="a/peg-on.webp" alt=""><div><h3>עוקבים</h3>כמה יש, וכמה חסר ליעד?</div></li>
+  <li><img src="a/clapper.webp" alt=""><div><h3>עולה בקרוב</h3>מה יוצא, ומתי?</div></li>
+  <li><img src="a/camera.webp" alt=""><div><h3>בהכנה</h3>מה בדרך, ובאיזה שלב?</div></li>
+  <li><img src="a/jar-60.webp" alt=""><div><h3>כמה נשאר</h3>מתי ייגמר לי משהו בתשלום?</div></li>
+  <li><span class="shop"></span><div><h3>והחנויות למעלה</h3>מי עבד היום, ואיפה משהו מתעכב?</div></li>
+ </ul>
+ <div class="try"><h3>תרגיל לפני שמתחילים</h3><p>כתבו שלוש שאלות שאתם שואלים כל בוקר. כל שאלה היא אריח. אם לשאלה אין תשובה במקום אחד, זה הדבר הראשון לסדר, עוד לפני הדף.</p></div>
+ <h3>שלושה כללים שלמדתי</h3>
+ <div class="rules">
+  <p><strong>אדום רק למה שעבר את המועד.</strong> אם הכול צבעוני, העין לא יודעת לאן להסתכל.</p>
+  <p><strong>אריח בלי נתון כותב "לא ידוע",</strong> ולא ממציא מספר.</p>
+  <p><strong>פחות אריחים עדיף.</strong> אצלי חמישה, ויותר משישה כבר לא נקרא במבט אחד.</p>
+ </div>
+</div></section>
+
+<section class="s2"><div class="in">
+ <span class="sign">שלב 2</span><h2>מדביקים הודעה אחת</h2>
+ <p>פתחו שיחה חדשה ב-Claude, העתיקו את ההודעה, והחליפו את מה שבסוגריים בפרטים שלכם.</p>
+ <div class="msg"><div class="bar"><h3>ההודעה</h3><button data-copy="tpl">העתקת ההודעה</button></div><pre id="tpl" tabindex="0">לבנות לי דשבורד לעסק שלי: דף אחד שעובד כבר עכשיו, בלי שום חיבור.
+
+על העסק: <mark>[סוג העסק במשפט אחד]</mark>.
+
+מראה: ערב. רקע כחול כהה, אריחים מעוגלים עם צל שנותן עומק, וצבע הדגשה אחד בכתום, רק לדבר הכי חשוב בכל אריח. בלי תמונות מבחוץ: הכול מצויר בקוד.
+
+בראש הדף: שורה של חנויות קטנות, אחת לכל תחום בעסק: <mark>[תחום 1]</mark>, <mark>[תחום 2]</mark>, <mark>[תחום 3]</mark>. כל חנות מצוירת בקוד, עם שלט שעליו שם התחום וחלון ראווה. החלון מואר בצהוב חם אם התחום עודכן ב-24 השעות האחרונות, חשוך אם לא, ונקודה אדומה מתחת לחנות אם יש בה משהו שעבר את המועד.
+
+מתחת לזה אריחים. כל אריח עונה על שאלה אחת שחוזרת אצלי כל יום:
+1. <mark>[שם האריח]</mark>: <mark>[השאלה]</mark>. מה יש בו: <mark>[למשל רשימה עם תאריך יעד, או מספר ויעד]</mark>.
+2. <mark>[שם האריח]</mark>: <mark>[השאלה]</mark>. מה יש בו: <mark>[...]</mark>.
+3. <mark>[שם האריח]</mark>: <mark>[השאלה]</mark>. מה יש בו: <mark>[...]</mark>.
+(עד שישה אריחים.)
+
+כללים:
+- עברית, מימין לשמאל, נוח לקריאה גם בטלפון.
+- אדום רק למה שעבר את המועד. כל השאר בצבעים שקטים.
+- אריח בלי נתון כותב "לא ידוע" ולא ממציא מספר.
+- בלי מסד, בלי חיבור לשירות ובלי חשבון. את הנתונים ממלאים בתוך הדף.
+- לחיצה על אריח פותחת עריכה: להוסיף שורה, למחוק שורה, לשנות מספר או תאריך.
+- מה שמזינים נשמר כשסוגרים ופותחים את הדף שוב. אם בסביבה הזו אי אפשר לשמור, לכתוב לי את זה במפורש, ולהוסיף כפתור שמעתיק את כל הנתונים וכפתור שמדביק אותם בחזרה.
+- בהתחלה למלא נתונים לדוגמה, ולסמן כל אחד מהם במילה "דוגמה", כדי שיהיה ברור מה להחליף.
+- בלי ספרייה או שירות שדורשים מפתח או הרשמה.
+
+בסוף: להסביר לי בשלוש שורות איך מעדכנים כל אריח.</pre></div>
+ <h3>אחרי שהדף נפתח</h3>
+ <ol class="after">
+  <li>לחצו על אריח, והחליפו את הנתונים לדוגמה בשלכם.</li>
+  <li>בדקו שמה שהזנתם נשאר אחרי שסוגרים ופותחים שוב. אם לא, יש בדף כפתור שמעתיק את כל הנתונים וכפתור שמדביק אותם בחזרה.</li>
+  <li>משהו לא נראה טוב? כתבו ל-Claude באותה שיחה מה לשנות, במשפט אחד.</li>
+ </ol>
+ <details><summary>רוצים לראות איך זה נראה ממולא? ההודעה שלי, עם האריחים שלי</summary>
+ <div class="msg"><div class="bar"><h3>ההודעה שלי</h3><button data-copy="ex">העתקת ההודעה</button></div><pre id="ex" tabindex="0">לבנות לי דשבורד לעסק שלי: דף אחד שעובד כבר עכשיו, בלי שום חיבור.
+
+על העסק: עסק קטן שבונה כלים לעסקים אחרים ומפרסם סרטונים באינסטגרם ובפייסבוק.
+
+מראה: ערב. רקע כחול כהה, אריחים מעוגלים עם צל שנותן עומק, וצבע הדגשה אחד בכתום, רק לדבר הכי חשוב בכל אריח. בלי תמונות מבחוץ: הכול מצויר בקוד.
+
+בראש הדף: שורה של חנויות קטנות, אחת לכל תחום בעסק: משימות, טקסטים, סרטונים, תבניות. כל חנות מצוירת בקוד, עם שלט שעליו שם התחום וחלון ראווה. החלון מואר בצהוב חם אם התחום עודכן ב-24 השעות האחרונות, חשוך אם לא, ונקודה אדומה מתחת לחנות אם יש בה משהו שעבר את המועד.
+
+מתחת לזה אריחים. כל אריח עונה על שאלה אחת שחוזרת אצלי כל יום:
+1. מה מחכה לי: מה לא יזוז בלעדיי? מה יש בו: רשימה עם תאריך יעד.
+2. עוקבים: כמה יש, וכמה חסר ליעד? מה יש בו: מספר לכל רשת, השינוי בשבוע ויעד.
+3. עולה בקרוב: מה יוצא, ומתי? מה יש בו: רשימת סרטונים עם יום ושעה. הקרוב ביותר מודגש.
+4. בהכנה: מה בדרך, ובאיזה שלב? מה יש בו: רשימה, ולכל פריט ארבעה שלבים: רעיון, הפקה, טיוטה, בדיקות ואישור.
+5. כמה נשאר: מתי ייגמר לי משהו בתשלום? מה יש בו: לכל כלי כמה נשאר, באחוזים או ביחידות מתוך מקסימום.
+
+כללים:
+- עברית, מימין לשמאל, נוח לקריאה גם בטלפון.
+- אדום רק למה שעבר את המועד. כל השאר בצבעים שקטים.
+- אריח בלי נתון כותב "לא ידוע" ולא ממציא מספר.
+- בלי מסד, בלי חיבור לשירות ובלי חשבון. את הנתונים ממלאים בתוך הדף.
+- לחיצה על אריח פותחת עריכה: להוסיף שורה, למחוק שורה, לשנות מספר או תאריך.
+- מה שמזינים נשמר כשסוגרים ופותחים את הדף שוב. אם בסביבה הזו אי אפשר לשמור, לכתוב לי את זה במפורש, ולהוסיף כפתור שמעתיק את כל הנתונים וכפתור שמדביק אותם בחזרה.
+- בהתחלה למלא נתונים לדוגמה, ולסמן כל אחד מהם במילה "דוגמה", כדי שיהיה ברור מה להחליף.
+- בלי ספרייה או שירות שדורשים מפתח או הרשמה.
+
+בסוף: להסביר לי בשלוש שורות איך מעדכנים כל אריח.</pre></div></details>
+</div></section>
+
+<section class="s3"><div class="in">
+ <span class="sign">שלב 3</span><h2>מחברים נתונים אמיתיים (למי שרוצה)</h2>
+ <p>הדף משלב 2 עובד כמו שהוא. החיבור הוא הצעד הבא, כשנמאס לעדכן ביד.</p>
+ <p>ככה עשיתי את זה אצלי:</p>
+ <div class="two">
+  <div class="box"><p>הדף נפתח בתוך Claude, וקורא את הנתונים ממסד נתונים שמחובר לחשבון שלי. בתוך הדף עצמו אין סיסמה ואין מפתח.</p></div>
+  <div class="box"><p>כל הנתונים מגיעים בבת אחת, בבקשה אחת, וכך הדף נטען מהר.</p></div>
+  <div class="box"><p>מה שאין לו מקור אוטומטי נכנס בשתי דרכים: סקריפט קטן במחשב בודק כל חצי שעה כמה נשאר לי ב-Claude וב-ChatGPT, ומה שנשאר מזינים בלחיצה על הצנצנת.</p></div>
+ </div>
+ <div class="key"><p>מה שהכי עזר: קודם לשים את הנתונים במקום אחד, ורק אחר כך לחבר את הדף. בלי מקום אחד, הדף רק מעתיק את הבלגן.</p></div>
+</div></section>
+
+<section class="how"><div class="in">
+ <h2>איך עשינו את הרחוב</h2>
+ <p>הרחוב לא חובה. הדף עובד גם בלעדיו, אבל בזכותו כיף לפתוח אותו.</p>
+ <ul class="cols">
+  <li>הוא נבנה בקוד בבלנדר, בלי מודלים קנויים, ובלי טקסט או לוגו בתוך התמונה.</li>
+  <li>23 תמונות: הרחוב ביום, בשקיעה ובלילה, כל אחד דולק וכבוי, ועוד הצנצנות והחפצים.</li>
+  <li>כל חנות מוארת רק מהמנורות שלה, כדי שהאור לא יגלוש לשכנה.</li>
+  <li>הדף מחליף תמונה לפי השעה, ושם מעל כל חנות שלט ומצב. חנות נדלקת רק אם היא עבדה ביממה האחרונה.</li>
+  <li>התמונות עלו לנו פחות מ-1.5$.</li>
+ </ul></div>
+ <div class="sky" id="sky" data-t="dusk">
+  <div class="pick in" role="group" aria-label="השעה ברחוב"><button data-t="day" aria-pressed="false">יום</button><button data-t="dusk" aria-pressed="true">שקיעה</button><button data-t="night" aria-pressed="false">לילה</button><button id="lamp" aria-pressed="true">אורות</button></div>
+  <div class="walk"><div class="street" id="s1"><img id="pic" src="a/street-dusk-on.webp" loading="lazy" alt="אותו רחוב, בשעה ובתאורה שבחרתם" width="2000" height="750"></div></div>
+ </div>
+</section>
+
+<div class="end"><div class="in">
+ <div><h2>ואם בניתם</h2><p>שלחו לי צילום של הדף שלכם. ואם נתקעתם באמצע, כתבו לי איפה.</p>
+ <a class="btn" href="https://ig.me/m/roshinovic.automation">הודעה באינסטגרם</a><a class="btn" href="https://wa.me/972553048489">וואטסאפ</a></div>
+ <img src="a/logo.webp" loading="lazy" width="660" height="876" alt="רושינוביץ, אוטומציה לעסקים">
+</div></div>
+
+<script>{
+const signs=[['לקוחות',2.8,10.4],['בקרה',16.2,12.7],['המפעל',32,14.2],['הפקה',49.5,15.3],['קופירייטר',67.8,12.3],['מנכ"ל',83.2,14]];
+for(const id of['s0','s1'])for(const[n,x,w]of signs){const b=document.createElement('b');b.textContent=n;b.style.cssText=`left:${x}%;width:${w}%`;b.ariaHidden='true';document.getElementById(id).append(b)}
+// בטלפון הרחוב רחב מהמסך: מתחילים בחנות ההפקה
+for(const w of document.querySelectorAll('.walk'))w.scrollLeft=(w.scrollWidth-w.clientWidth)*.62;
+for(const b of document.querySelectorAll('[data-copy]'))b.onclick=async()=>{const p=document.getElementById(b.dataset.copy);
+ try{await navigator.clipboard.writeText(p.textContent);b.textContent='ההודעה הועתקה'}
+ catch{getSelection().selectAllChildren(p);b.textContent='ההודעה מסומנת, העתיקו אותה'}
+ setTimeout(()=>b.textContent='העתקת ההודעה',2500)};
+const sky=document.getElementById('sky'),lamp=document.getElementById('lamp'),times=sky.querySelectorAll('button[data-t]');
+const draw=()=>{document.getElementById('pic').src=`a/street-${sky.dataset.t}-${lamp.ariaPressed==='true'?'on':'off'}.webp`;times.forEach(b=>b.ariaPressed=b.dataset.t===sky.dataset.t)};
+times.forEach(b=>b.onclick=()=>{sky.dataset.t=b.dataset.t;draw()});
+lamp.onclick=()=>{lamp.ariaPressed=lamp.ariaPressed!=='true';draw()};
+}</script>
+</body></html>
