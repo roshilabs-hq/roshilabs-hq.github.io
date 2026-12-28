@@ -35,7 +35,7 @@ button,.btn{font:700 18px/1.2 Assistant,Arial,sans-serif;min-height:48px;padding
 /* סוכך של חנות פותח כל חלק */
 section{position:relative;padding-bottom:clamp(44px,7vw,84px)}
 section::before{content:"";display:block;height:62px;margin-bottom:clamp(26px,4vw,46px);background:repeating-linear-gradient(90deg,var(--c) 0 44px,#fff 44px 88px);-webkit-mask:linear-gradient(#000 0 0) top/100% 40px no-repeat,radial-gradient(circle 22px at 22px 0,#000 97%,#0000) bottom/44px 22px repeat-x;mask:linear-gradient(#000 0 0) top/100% 40px no-repeat,radial-gradient(circle 22px at 22px 0,#000 97%,#0000) bottom/44px 22px repeat-x;filter:drop-shadow(0 5px 4px #0003)}
-.get{--c:var(--orange);background:#fff3d6}.s1{--c:var(--teal);background:#d3f0ea}.s2{--c:var(--red);background:#ffdfe0}.s3{--c:#a8720a;background:#ffe49a}
+.get{--c:var(--orange);background:#fff3d6}.s1{--c:var(--teal);background:#d3f0ea}.s2{--c:var(--red);background:#ffdfe0}.s3{--c:#a8720a;background:#ffe49a}.wid{--c:var(--teal);background:#d3f0ea}.wid .in>h3{margin:30px 0 12px}.wid ul{margin:0;padding-inline-start:20px}
 .sign{display:inline-block;background:var(--c);color:#fff;font:700 28px/1 Karantina,Arial,sans-serif;padding:7px 16px 8px;border-radius:7px;margin-bottom:12px}
 h2+p,h2+.two{margin-top:20px}
 
@@ -223,6 +223,38 @@ details{margin-top:28px}summary{cursor:pointer;font-weight:700;font-size:19px;mi
   <div class="walk"><div class="street" id="s1"><img id="pic" src="a/street-dusk-on.webp" loading="lazy" alt="אותו רחוב, בשעה ובתאורה שבחרתם" width="2000" height="750"></div></div>
  </div>
 </section>
+
+<section class="wid"><div class="in">
+ <span class="sign">בונוס</span><h2>אותו לוח, על מסך הבית של הטלפון</h2>
+ <p>את אותו לוח אני רואה גם בתור וידג'ט על מסך הבית של האייפון. גם אותו בניתי עם Claude, ישר מהצ'אט.</p>
+ <h3>מה צריך</h3>
+ <div class="two">
+  <div class="box"><p>מנוי בתשלום ל-Claude. האפשרות הזו עדיין בגרסת ניסיון.</p></div>
+  <div class="box"><p>אייפון עם iOS 26.4 ומעלה, והגרסה האחרונה של אפליקציית Claude. לפי התיעוד זה עובד גם באנדרואיד 12 ומעלה, אבל את זה לא ניסיתי.</p></div>
+  <div class="box"><p>הנתונים מחוברים ל-Claude מראש. כל וידג'ט קורא ממקור אחד שכבר מחובר לחשבון. אצלי זה המקום שבו יושבים הנתונים של הדשבורד, משלב 3.</p></div>
+ </div>
+ <h3>מה ביקשתי</h3>
+ <p>זו ההנחיה שלי, כולל התיקון שביקשתי אחרי הלוח הראשון שיצא. מה שבסוגריים הוא אצלכם:</p>
+ <div class="msg"><div class="bar"><h3>ההנחיה</h3><button data-copy="wid">העתקת ההודעה</button></div><pre id="wid" tabindex="0">לבנות לי וידג'ט למסך הבית של האייפון, בעברית ומימין לשמאל. השם: "הלוח שלי". גודל: גדול.
+
+הנתונים מגיעים מ<mark>[שם המקור המחובר]</mark> בלבד, לקריאה בלבד. בלי לכתוב או לשנות שום דבר.
+
+מה מציגים, מלמעלה למטה:
+1. שורת מספרים גדולים: <mark>[למשל: כמה דברים מחכים לי, כמה באיחור, כמה עוקבים]</mark>. מה שבאיחור באדום, רק אם הוא יותר מאפס.
+2. שורה אחת: מה עולה הבא, ומתי.
+3. שלוש המשימות הראשונות, כל אחת עד שתי שורות, בגופן גדול ובלי לחתוך באמצע. המועד בצד, ובאדום אם עבר.
+4. <mark>[היתרות]</mark>: טבעת קטנה לכל <mark>[כלי]</mark>, שמתמלאת לפי כמה נשאר. אדום כשנגמר, כתום מתחת לחצי, וירוק בכל השאר.
+5. למטה, קטן: מתי עודכן.
+
+עיצוב: רקע כהה, טקסט לבן, הדגשה כתומה, גופן קריא, ורווח בין החלקים. הכול נכנס בלי חיתוך.
+אם אין נתונים, לכתוב "אין חיבור ללוח". לא להמציא מספרים.</pre></div>
+ <h3>איך שמים אותו על המסך</h3>
+ <p>כש-Claude מסיים, לוחצים לחיצה ארוכה על מסך הבית, מוסיפים וידג'ט של Claude, ובוחרים בו את "הלוח שלי". אחרי תיקון, בוחרים שוב את הגרסה החדשה מהרשימה.</p>
+ <div class="two">
+  <div class="box"><h3>מה ביקשנו, ומה קיבלנו</h3><ul><li>ביקשנו שהלוח יתעדכן לבד ברקע. אצלי הוא מתעדכן בלחיצה. לפי התיעוד, הטלפון הוא שמחליט מתי לטעון נתונים חדשים.</li><li>הלוח שיצא חתך את המשימות בשלוש נקודות. בקשת תיקון אחת בעיצוב שיפרה את זה: עכשיו לכל משימה יש שתי שורות, אבל משימה ארוכה מאוד עדיין נחתכת.</li></ul></div>
+  <div class="box"><h3>מה לא ניסינו</h3><ul><li>אנדרואיד.</li><li>וידג'ט בלי מקור מחובר, עם נתונים שממלאים בעצמכם.</li><li>גודל אחר מגדול.</li></ul></div>
+ </div>
+</div></section>
 
 <div class="end"><div class="in">
  <div><h2>ואם בניתם</h2><p>שלחו לי צילום של הדף שלכם. ואם נתקעתם באמצע, כתבו לי איפה.</p>
