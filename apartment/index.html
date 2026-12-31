@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>איך נכנסים לדירה שקיימת רק על הנייר</title>
+<meta name="description" content="מצרפים תוכנית של דירה, וכותבים לאן המצלמה הולכת. הסרטון שראיתם מחובר מכמה קטעים. בכל פעם עצרתי את הקטע במקום שבו התמונה עוד נקייה, ומשם המשיך הקטע הבא.">
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:Karantina;font-weight:700;font-display:swap;src:url(../dashboard/a/karantina-he.woff2);unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:Karantina;font-weight:700;font-display:swap;src:url(../dashboard/a/karantina-la.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:Assistant;font-weight:400 800;font-display:swap;src:url(../dashboard/a/assistant-he.woff2);unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:Assistant;font-weight:400 800;font-display:swap;src:url(../dashboard/a/assistant-la.woff2);unicode-range:U+0000-00FF}
+:root{color-scheme:light;--ink:#1c2340;--sky:#8ed0f4;--orange:#ff5a0a;--teal:#12807d;--gold:#f3bd3a;--red:#c42f45;--navy:#1d3f7a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:18px/1.6 Assistant,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Karantina,Assistant,Arial,sans-serif;font-weight:700;margin:0;text-wrap:balance}
+h1{font-size:clamp(58px,11vw,128px);line-height:.86}
+h2{font-size:clamp(42px,6.4vw,72px);line-height:.95}
+h3{font-size:32px;line-height:1.05}
+p{margin:0 0 14px;max-width:62ch}ul,ol{margin:0;padding-inline-start:22px}li{margin-bottom:10px}
+img{display:block;max-width:100%;height:auto}
+.in{width:min(1120px,100% - 36px);margin-inline:auto}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+button,.btn{font:700 18px/1.2 Assistant,Arial,sans-serif;min-height:48px;padding:12px 22px;border:0;border-radius:12px;background:var(--orange);color:#1c0d02;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.top{display:flex;justify-content:space-between;align-items:center;padding-block:14px;font-weight:700}
+.top a{color:inherit;text-decoration:none;display:flex;align-items:center;gap:9px}.top svg{width:34px;height:34px}
+section{position:relative;padding-bottom:clamp(44px,7vw,84px)}
+section::before{content:"";display:block;height:62px;margin-bottom:clamp(26px,4vw,46px);background:repeating-linear-gradient(90deg,var(--c) 0 44px,#fff 44px 88px);-webkit-mask:linear-gradient(#000 0 0) top/100% 40px no-repeat,radial-gradient(circle 22px at 22px 0,#000 97%,#0000) bottom/44px 22px repeat-x;mask:linear-gradient(#000 0 0) top/100% 40px no-repeat,radial-gradient(circle 22px at 22px 0,#000 97%,#0000) bottom/44px 22px repeat-x;filter:drop-shadow(0 5px 4px #0003)}
+.sign{display:inline-block;background:var(--c);color:#fff;font:700 28px/1 Karantina,Arial,sans-serif;padding:7px 16px 8px;border-radius:7px;margin-bottom:12px}
+h2+p,h2+.two{margin-top:20px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px}
+.box{background:#fff;border-radius:18px;padding:22px}.box p:last-child{margin:0}
+.hero{background:linear-gradient(#5fb6ec,#a8dcf7 55%,#ffe9c4);overflow:hidden}
+.hero .txt{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:26px 40px;align-items:center;padding-block:clamp(14px,4vw,44px) clamp(36px,5vw,60px)}
+.hero p{font-size:20px;margin-top:20px}
+.get{--c:var(--orange);background:#fff3d6}.s1{--c:var(--teal);background:#d3f0ea}.s2{--c:var(--red);background:#ffdfe0}
+.en,.nb{white-space:nowrap}.en{unicode-bidi:isolate}
+.get .two{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.pay{background:var(--gold);border-radius:12px;padding:12px 14px;margin:12px 0 4px}
+a{color:inherit;text-underline-offset:3px}
+.box ol,.box ul{margin:0}.notes p{margin:16px 0 0}
+
+/* מילה: טקסט ומשפט, ולידם לפני ואחרי */
+.words{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:22px}
+.word{background:#fff;border-radius:18px;padding:22px;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px 34px;align-items:center}
+.word h3{font-size:clamp(28px,9.6vw,52px);line-height:1;margin-bottom:12px}.word .sign{min-width:46px;text-align:center}
+.word p{margin:0}
+.msg{background:var(--ink);color:#fff;border-radius:18px;overflow:hidden;margin:16px 0}
+.msg pre{margin:0;padding:18px;white-space:pre-wrap;overflow-wrap:anywhere;font:17px/1.6 Assistant,Arial,sans-serif}
+.msg b{color:var(--gold)}.msg :focus-visible{outline-color:var(--gold);outline-offset:-4px}
+.bar{padding:12px 18px;background:#2b3460}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:560px;width:100%;margin-inline:auto}
+figure{margin:0;position:relative}figure img{width:100%;border-radius:12px}
+figcaption{position:absolute;top:8px;inset-inline-start:8px;background:var(--ink);color:#fff;font-weight:700;font-size:16px;line-height:1.2;padding:4px 10px 5px;border-radius:7px}
+figure+figure figcaption{background:var(--orange);color:#1c0d02}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+.end{background:var(--orange);color:#1c0d02;padding:clamp(40px,7vw,80px) 0}
+.end .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:30px;align-items:center}
+.end img{border-radius:18px;width:min(100%,330px);margin-inline:auto}.end p{font-size:20px;margin-top:16px}
+.end .btn{background:#1c0d02;color:#fff;margin-top:6px}
+@media(max-width:350px){a .en{font-size:15px}}
+@media(max-width:600px){section::before{height:50px}.word{padding:20px 16px}.bar button{width:100%}}
+/* הוראות באנגלית: לשמאל, ארוכות נפתחות בלחיצה */
+.s3{--c:var(--navy);background:#dce8fb}.s4{--c:var(--orange);background:#fff3d6}
+.msg pre{direction:ltr;text-align:left}.word p{margin:0 0 10px}.word h3{line-height:1.05}
+.word{align-items:start}.word.wide{grid-template-columns:1fr}.wide .msg{max-width:900px}
+.shut pre{max-height:15.2em;overflow:hidden;-webkit-mask:linear-gradient(#000 60%,#0000);mask:linear-gradient(#000 60%,#0000)}
+.more{width:100%;background:none;color:var(--gold);border-radius:0;text-decoration:underline;text-underline-offset:4px}.more[hidden]{display:none}
+code{font:600 .94em/1.5 Assistant,Arial,sans-serif;background:#e8ecf6;border-radius:6px;padding:1px 7px;unicode-bidi:isolate;white-space:nowrap}
+.keep{grid-column:1/-1;background:#ffeec2;border-radius:14px;padding:20px}.keep ul{list-style:disc;margin:0 0 14px;padding-inline-start:22px}.keep p:last-child,.keep ul:last-child{margin-bottom:0}.keep li+li{margin-top:10px}.keep .pair{margin:18px auto 4px}
+.pair.one{grid-template-columns:1fr;max-width:300px}
+.hero .pay{font-size:18px;margin:20px 0 0}.box .msg{margin:12px 0 0}.box li+li{margin-top:12px}
+.end .in{align-items:center}
+@media(min-width:760px){.word:not(.wide){grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.word .pair:not(.one){max-width:480px}.word .pair.one{max-width:320px}}
+@media(max-width:600px){.keep{padding:18px 14px}.pair.one{max-width:250px}}
+</style></head><body>
+
+<div class="hero">
+ <header class="top in"><a href="https://roshinovic.co.il"><svg viewBox="96 112 304 290" xmlns="http://www.w3.org/2000/svg"
+     aria-hidden="true">
+  
+  <g stroke-linecap="round" fill="none">
+    <g stroke="#2e2e33" stroke-width="30">
+      <line x1="150" y1="150" x2="150" y2="362"/>
+      <line x1="214" y1="150" x2="214" y2="362"/>
+      <line x1="278" y1="150" x2="278" y2="362"/>
+      <line x1="342" y1="150" x2="342" y2="362"/>
+    </g>
+    <line x1="118" y1="378" x2="378" y2="136" stroke="#c2261a" stroke-width="32"/>
+  </g>
+</svg>
+רושינוביץ</a></header>
+ <div class="txt in">
+  <div><h1>איך נכנסים לדירה שקיימת רק על הנייר</h1>
+  <p>מצרפים תוכנית של דירה, וכותבים לאן המצלמה הולכת. הסרטון שראיתם מחובר מכמה קטעים. בכל פעם עצרתי את הקטע במקום שבו התמונה עוד נקייה, ומשם המשיך הקטע הבא.</p>
+  <p class="pay"><strong>לפני שמתחילים:</strong> בחשבון חינם <span class="nb">ב-<span class="en">Muse</span></span> יש מכסה לסרטונים. אצלי היא נגמרה לפני שסיימתי, עם הגבלה של 7 ימים (31.12.2026).</p></div>
+  <div class="pair"><figure><img src="a/plan.webp" width="540" height="960" alt="תוכנית דירה מודפסת על שולחן עץ"><figcaption>התוכנית</figcaption></figure><figure><img src="a/living.webp" width="540" height="960" alt="סלון עם ספה אפורה וטלוויזיה, ליד המרפסת"><figcaption>הסלון</figcaption></figure></div>
+ </div>
+</div>
+
+<main>
+<section class="get"><div class="in">
+ <h2>מה זה, ומה זה לא</h2>
+ <div class="two"><div class="box"><p>זה סיור להתרשמות. הכלי ממציא רהיטים, חומרים ונוף, והמידות לא מדויקות. לא מזמינים לפיו מטבח.</p></div><div class="box"><p>זה לא יוצא תמיד בפעם הראשונה. גם אצלי היו קטעים שלא נכנסו לסרטון, כי הופיעה מיטה בסלון או מסדרון נוסף.</p></div><div class="box"><p>לא כל הסרטון נעשה <span class="nb">ב-<span class="en">Muse</span></span> החינמי. קטעים 1 ו-2 נעשו באפליקציה של <span class="nb"><span class="en">Muse</span></span>. קטעים 3 ו-4 נעשו דרך <span class="nb"><span class="en">Higgsfield</span></span>, שירות בתשלום, ב-12 קרדיטים כל אחד.</p></div></div>
+</div></section>
+
+<section class="s1"><div class="in">
+ <h2>מה צריך</h2>
+ <div class="two"><div class="box"><ol><li>חשבון <span class="nb">ב-<span class="en">Muse</span></span> של <span class="nb"><span class="en">Meta</span></span>, מגיל 18. לא בכל חשבון הווידאו כבר נפתח (נכון ל-31.12.2026). אם נגמרה המכסה, אפשר לנסות את ההוראות האחרונות בכלי וידאו אחר, שמקבל סרטון או תמונה וממשיך מהם. את ההוראות של קטעים 3 ו-4 לא בדקתי באפליקציה של <span class="nb"><span class="en">Muse</span></span>.</li><li>תמונה ישרה וברורה של התוכנית, בלי צל ובלי קמטים. אם כתובים עליה שם, כתובת או טלפון, חותכים אותם לפני שמעלים.</li><li>אפליקציה לחיבור סרטונים. גם העורך שבטלפון מתאים, אם אפשר לחבר בו כמה קטעים.</li></ol></div></div>
+</div></section>
+
+<section class="s2"><div class="in">
+ <h2>הקטעים</h2>
+ <p>בכל קטע מצרפים את מה שכתוב, מדביקים את ההוראה ומריצים. בקטע הראשון כבר כתוב בהוראה שהסרטון לאורך, 9:16.</p><p>ההוראות באנגלית, כי ככה הן הורצו. לפני שמדביקים, משנים בהן את מה שלא מתאים לדירה שלכם. מתחת לכל הוראה כתוב מה.</p>
+ <ol class="words">
+  <li class="word"><div>
+   <span class="sign">1</span><h3>מהדף אל תוך הדירה</h3>
+   <p><strong>מה מצרפים:</strong> את התמונה של התוכנית.</p>
+   <div class="msg long"><pre id="p1" lang="en" dir="ltr">Use the attached floor plan image as the exact first frame and as the exact layout of the apartment. Create one vertical 9:16 video, about 10 seconds, one continuous shot, no cuts.
+
+Seconds 0 to 1: the printed floor plan on the wooden table, exactly as in the image.
+
+Seconds 1 to 4: the camera moves down toward the paper. The walls rise straight up out of the printed lines, exactly where they are drawn. Then floors, doors, windows and furniture appear in the same places as on the plan.
+
+Seconds 4 to 10: the camera goes in through the front door at the bottom of the plan, at eye level, and walks straight ahead. Built-in closets on the left of the entrance. The hallway is open at its far end: from the front door we already see the dining table and the large balcony windows straight ahead. There is no wall at the end of the hallway. Bedroom door on the left, bathroom door on the right. Then we enter the living room: kitchen with an island on the left, rectangular dining table for six in front of the balcony windows, L-shaped sofa on the right facing a TV on the right wall. End facing the balcony with a warm Mediterranean city view at sunset.
+
+Look: realistic modern Israeli apartment, light stone floor tiles, white walls, light wood, warm natural light. Smooth, steady camera.
+
+No people, no text, no letters, no numbers, no logos, no voice.</pre><button class="more" aria-controls="p1" hidden>להצגת ההוראה המלאה</button><div class="bar"><button data-copy="p1">העתקת ההוראה</button></div></div>
+   <p><strong>מה לשנות:</strong> את החלק שמתחיל ב-<code dir="ltr" lang="en">Seconds 4 to 10</code>. שם כתוב איפה דלת הכניסה, מה רואים משמאל ומימין, ומה יש בסלון. כותבים לפי התוכנית שלכם, בסדר שבו הולכים. ואם בתמונה שלכם אין שולחן עץ מתחת לדף, מוחקים את <code dir="ltr" lang="en">on the wooden table</code>.</p><p><strong>מה אמור לצאת:</strong> הקירות עולים מהדף, המצלמה נכנסת בדלת, וממשיכה במסדרון.</p></div><div class="pair one"><figure><img src="a/plan.webp" width="540" height="960" loading="lazy" alt="תוכנית דירה מודפסת על שולחן עץ"><figcaption>התוכנית</figcaption></figure></div><div class="keep"><p><strong>לפני שממשיכים, בוחרים שתי תמונות מהקטע הזה.</strong> הקטע נמשך עשר שניות, אבל לא חייבים להשתמש בכולו:</p><ul><li><strong>תמונה א׳, מכאן ממשיכים:</strong> צופים לאט ומחפשים איפה מופיעה הטעות הראשונה, למשל רהיט בחדר הלא נכון. עוצרים לפניה, במקום שהתמונה חדה והמצלמה מסתכלת ישר קדימה. אצלי זה היה במסדרון, בשנייה 5.5, כי בשנייה 7 הופיעה מיטה בסלון. בנקודה הזאת גם חותכים את הקטע.</li><li><strong>תמונה ב׳, מלמעלה:</strong> רגע שבו רואים את כל הדירה מרוהטת, לפני שהמצלמה יורדת אל הדלת. אצלי זה היה בשנייה 3.1.</li></ul><p><strong>איך שומרים את התמונה:</strong> אצלי היא נשלפה מקובץ הסרטון, באיכות מלאה.</p><div class="pair"><figure><img src="a/hallway.webp" width="540" height="960" loading="lazy" alt="מסדרון הדירה, במבט ישר אל המרפסת"><figcaption>תמונה א׳</figcaption></figure><figure><img src="a/above.webp" width="540" height="960" loading="lazy" alt="כל הדירה מרוהטת, במבט מלמעלה"><figcaption>תמונה ב׳</figcaption></figure></div></div></li>
+  <li class="word"><div>
+   <span class="sign">2</span><h3>עולים מעל הקירות וחוזרים</h3>
+   <p><strong>מה מצרפים:</strong> קודם את תמונה א׳, ואחריה את תמונה ב׳. הסדר חשוב, כי בהוראה הן נקראות <span class="nb"><span class="en">Image 1</span></span> <span class="nb">ו-<span class="en">Image 2</span></span>.</p>
+   <div class="msg long"><pre id="p2" lang="en" dir="ltr">Two images are attached. Image 1 is the exact first frame of the video. Image 2 shows the same apartment from above, with no roof. Use image 2 as the exact reference for how every room looks from above.
+
+Create one vertical 9:16 video, about 10 seconds. One single continuous shot, no cuts, no fades. It feels like a small, silent drone flying smoothly through the apartment. The camera always faces the same direction, toward the balcony at the far end of the hallway. It never turns left or right, never spins and never flies backward. It only flies forward, rises, and comes back down.
+
+Seconds 0 to 1.5: start exactly from image 1 and fly slowly forward along the hallway at eye level.
+
+Seconds 1.5 to 4: the ceiling is gone and the drone rises smoothly straight up out of the hallway, above the tops of the walls. While rising, the camera tilts gently down.
+
+Seconds 4 to 6.5: high above the apartment, exactly like image 2, the drone keeps gliding forward. We see all the rooms from above at the same time, open and fully furnished: a bedroom on the left, a bathroom and a second bedroom on the right, and the hallway running straight between them.
+
+Seconds 6.5 to 8.5: the drone comes down smoothly into the same hallway, close to its far end, and the camera tilts back up to eye level.
+
+Seconds 8.5 to 10: it keeps flying forward out of the hallway toward the bright living room and the balcony windows. End while still moving forward.
+
+Around the apartment we see only the city and trees at sunset. No table and no paper around it. There is only one hallway. Keep exactly the same apartment, walls, furniture, light stone floor, light wood and warm sunset light in the whole video. There is no bed in the living room.
+
+No people, no visible drone, no text, no letters, no numbers, no logos, no voice.</pre><button class="more" aria-controls="p2" hidden>להצגת ההוראה המלאה</button><div class="bar"><button data-copy="p2">העתקת ההוראה</button></div></div>
+   <p><strong>מה לשנות:</strong> את רשימת החדרים ב-<code dir="ltr" lang="en">Seconds 4 to 6.5</code>.</p><p><strong>מה אמור לצאת:</strong> התקרה נעלמת, רואים את כל החדרים מלמעלה, ויורדים בחזרה עד הכניסה לסלון.</p></div><div class="pair one"><figure><img src="a/roof.webp" width="540" height="960" loading="lazy" alt="הדירה בלי תקרה, במבט מלמעלה, והעיר מסביב"><figcaption>מלמעלה</figcaption></figure></div><div class="keep"><p><strong>לפני שממשיכים:</strong> חותכים את הסרטון במקום האחרון שבו הוא נקי. אם יש טעות, עוצרים לפניה, כמו בקטע 1. שומרים גם תמונה מלמעלה שרואים בה את המטבח. למי שבוחר בגרסה בקטע אחד, שבסוף, מספיקה תמונה אחת מסוף הקטע.</p></div></li>
+  <li class="word"><div>
+   <span class="sign">3</span><h3>המטבח</h3>
+   <p>כאן ממשיכים סרטון קיים, ולא מתחילים מתמונה. הרצתי את זה פעם אחת, דרך <span class="nb"><span class="en">Higgsfield</span></span>.</p><p><strong>מה מצרפים:</strong> את הסרטון של קטע 2, חתוך במקום שבו הוא עוד נקי, ותמונה של הדירה מלמעלה שרואים בה את המטבח. אצלי הסרטון נחתך בשנייה 9, והתמונה היא רגע מאותו קטע, בשנייה 5.</p>
+   <div class="msg long"><pre id="p3" lang="en" dir="ltr">Continue the attached video from its last frame, same camera speed and direction. The attached image shows the same apartment from above. Use the attached image only as a reference for the kitchen on the left side: the wood cabinets, the counter, the sink, the cooktop and the island.
+
+The new part is one vertical 9:16 video, about 12 seconds. One single continuous shot, no cuts, no fades. It feels like a small, silent drone gliding slowly at eye level. It always keeps moving forward. It never spins around and never flies backward.
+
+Seconds 0 to 4.5: start exactly from the last frame of the video. Glide forward and curve gently to the left, toward the kitchen. The camera turns only a little, about 45 degrees, until the kitchen fills the frame: the light wood cabinets along the left wall, the counter with the cooktop, and the stone island with its bar stools in front. Move slowly along the island so there is time to look at the kitchen.
+
+Seconds 4.5 to 7.5: keep gliding in one smooth curve back to the right, past the dining table, until the camera faces straight ahead to the balcony. The sofa is on the right.
+
+Seconds 7.5 to 9.5: fly straight out to the balcony, through the middle of the one wide opening between the two glass panels in the last frame of the video. The opening is already fully open. The left panel and the right panel leave the frame at the same time, one on each side.
+
+Seconds 9.5 to 12: on the balcony, slow down smoothly and stop in front of the railing. From this moment there is no door, no door frame, no handle and no glass anywhere in the frame. A small round table with two chairs is on the right, green plants on the sides. Ahead we see only the city, the trees and the sunset sky, with soft natural clouds. Hold still for the last second. The upper half of the final frame is clear, open sky.
+
+There is only one balcony opening in the whole apartment. No door opens, closes, appears or moves. Keep exactly the same apartment, furniture, light stone floor, light wood and warm sunset light in the whole video. There is only one sofa, one dining table and one kitchen island. There is no bed. Straight lines stay straight, and nothing melts or changes shape.
+
+No people, no visible drone, no text, no letters, no numbers, no shapes of letters or numbers in the clouds, no logos, no voice.</pre><button class="more" aria-controls="p3" hidden>להצגת ההוראה המלאה</button><div class="bar"><button data-copy="p3">העתקת ההוראה</button></div></div>
+   <p><strong>מה לשנות:</strong> את הצד של המטבח ומה יש בו, את הרהיטים, ואת הפתח למרפסת. אצלי המטבח משמאל, ובמרפסת יש פתח אחד בין שני לוחות זכוכית.</p><p><strong>מה אמור לצאת:</strong> המצלמה פונה למטבח, חוזרת לסלון, ויוצאת למרפסת.</p></div><div class="pair one"><figure><img src="a/kitchen.webp" width="540" height="960" loading="lazy" alt="מטבח מעץ בהיר עם אי מאבן"><figcaption>המטבח</figcaption></figure></div><div class="keep"><p><strong>לפני שממשיכים, שומרים שני דברים מהקטע הזה:</strong></p><ul><li><strong>את הסרטון עצמו, חתוך</strong> אחרי שהמצלמה עוזבת את המטבח ולפני שהיא יוצאת למרפסת. אצלי זה היה בשנייה 6.</li><li><strong>תמונה מההתחלה שלו,</strong> שרואים בה את הספה ואת הטלוויזיה.</li></ul></div></li>
+  <li class="word"><div>
+   <span class="sign">4</span><h3>הסלון והמרפסת</h3>
+   <p>גם כאן ממשיכים סרטון קיים. גם את זה הרצתי פעם אחת, דרך <span class="nb"><span class="en">Higgsfield</span></span>.</p><p><strong>מה מצרפים:</strong> את הסרטון החתוך ואת התמונה ששמרתם מקטע 3.</p>
+   <div class="msg long"><pre id="p4" lang="en" dir="ltr">Continue the attached video from its last frame, with the same camera height, speed and direction. The attached image shows the same room a few seconds earlier. Use it only as a reference for the living room on the right: the light grey sofa, the coffee table on the rug, the floor lamp and the TV on its low wooden cabinet. One single continuous shot, no cuts, no fades. It feels like a small, silent drone gliding slowly at eye level. It always keeps moving forward. It never spins around and never flies backward.
+
+Seconds 0 to 4: the camera is already turning to the right. Keep turning gently to the right, about 40 degrees, until the living room fills the frame: the light grey sofa, the coffee table on the rug, the floor lamp and the TV on its low wooden cabinet by the right wall. Glide slowly past the back of the sofa so there is time to look at the living room.
+
+Seconds 4 to 6: one smooth curve back to the left, until the camera faces straight ahead to the balcony.
+
+Seconds 6 to 8: fly straight out through the middle of the one wide opening. It is already fully open. The left panel and the right panel leave the frame at the same time, one on each side.
+
+Seconds 8 to 10.5: on the balcony, slow down. The camera looks gently a little to the right, toward the small round table with its chairs, and comes back to the center. This is one small, calm movement, about 20 degrees.
+
+Seconds 10.5 to 12: stop in front of the railing and hold still. The whole railing is visible in the lower part of the frame. Ahead we see only the city, the trees and the sunset sky, with soft natural clouds. The upper half of the final frame is clear, open sky. The camera never passes over the railing.
+
+There is only one balcony opening in the whole apartment. On the balcony there is no door, no door frame, no handle and no glass anywhere in the frame. No door opens, closes, appears or moves. Keep exactly the same apartment, furniture, light stone floor, light wood and warm sunset light as in the attached video. There is only one sofa, one TV and one dining table. There is no bed. The floor tiles stay straight, straight lines stay straight, and nothing melts or changes shape.
+
+No people, no visible drone, no text, no letters, no numbers, no shapes of letters or numbers in the clouds, no logos, no voice.</pre><button class="more" aria-controls="p4" hidden>להצגת ההוראה המלאה</button><div class="bar"><button data-copy="p4">העתקת ההוראה</button></div></div>
+   <p><strong>מה לשנות:</strong> את הרהיטים שבסלון ובאיזה צד הם, את הפתח למרפסת, ומה עומד בה. אצלי הסלון מימין, ובמרפסת יש שולחן עגול קטן.</p><p><strong>מה אמור לצאת:</strong> המצלמה פונה ימינה לסלון, מתיישרת מול המרפסת, יוצאת החוצה ונעצרת מול המעקה.</p></div><div class="pair"><figure><img src="a/living.webp" width="540" height="960" loading="lazy" alt="סלון עם ספה אפורה וטלוויזיה, ליד המרפסת"><figcaption>הסלון</figcaption></figure><figure><img src="a/balcony.webp" width="540" height="960" loading="lazy" alt="המרפסת מול שקיעה, עם מעקה, שולחן וכיסא"><figcaption>המרפסת</figcaption></figure></div></li>
+  <li class="word wide"><div>
+   <h3>בלי תשלום: סלון ומרפסת בקטע אחד</h3>
+   <p>באה במקום קטעים 3 ו-4. הרצתי אותה באפליקציה של <span class="nb"><span class="en">Muse</span></span>. היא מתחילה מתמונה ולא מסרטון, ואין בה מטבח.</p><p><strong>מה מצרפים:</strong> את התמונה ששמרתם מקטע 2.</p>
+   <div class="msg long"><pre id="p5" lang="en" dir="ltr">The attached image is the exact first frame of the video.
+
+Create one vertical 9:16 video, about 10 seconds. One single continuous shot, no cuts, no fades. It feels like a small, silent drone gliding slowly at eye level. It only flies forward. It never spins, never flies backward and never looks around.
+
+Seconds 0 to 4: start exactly from the image and glide forward very slowly. Wide lens. The whole living room stays in view at once: the dining table on the left, the sofa in the middle, the lamp and the TV on the right, and the balcony windows straight ahead. While moving, the camera gently straightens until it faces the open balcony door.
+
+Seconds 4 to 7: keep the same slow speed. Fly between the dining table and the sofa, and straight out through the open glass door onto the balcony.
+
+Seconds 7 to 10: on the balcony, slow down smoothly and stop in front of the railing. A small round table with two chairs is on the right, green plants on the sides. Ahead we see only the city, the trees and the sunset sky. Hold still for the last second. The upper half of the final frame is clear, open sky.
+
+Keep exactly the same apartment, furniture, light stone floor, light wood and warm sunset light as in the image. There is only one sofa and only one dining table. There is no bed. Straight lines stay straight, and nothing melts or changes shape.
+
+No people, no visible drone, no text, no letters, no numbers, no logos, no voice.</pre><button class="more" aria-controls="p5" hidden>להצגת ההוראה המלאה</button><div class="bar"><button data-copy="p5">העתקת ההוראה</button></div></div>
+   <p><strong>מה לשנות:</strong> את הרהיטים והצדדים שלהם, לפי מה שרואים בתמונה ששמרתם. אם אין מרפסת, כותבים איפה המצלמה נעצרת.</p><p><strong>מה אמור לצאת:</strong> כל הסלון במבט רחב, יציאה בדלת, ועצירה מול הנוף.</p><p><strong>אם מופיעה דלת מיותרת במרפסת,</strong> מריצים שוב ומוסיפים:</p><div class="msg "><pre id="p6" lang="en" dir="ltr">There is only one balcony opening in the whole apartment. No door opens, closes, appears or moves.</pre><div class="bar"><button data-copy="p6">העתקת המשפט</button></div></div></div></li>
+ </ol>
+</div></section>
+
+<section class="s3"><div class="in">
+ <h2>מחברים</h2>
+ <div class="two"><div class="box"><ol><li>שמים את הקטעים אחד אחרי השני. כל קטע נחתך בדיוק במקום שממנו המשיך הבא.</li><li>צופים בחיבורים. אם המצלמה קופצת, חותכים עוד כמה פריימים מהקטע שלפני.</li><li>שמים את הסיור ליד התוכנית, ובודקים מה השתנה: כמה חדרים יש, איפה הדלתות, ואיפה החלונות.</li></ol></div></div>
+</div></section>
+
+<section class="s4"><div class="in">
+ <h2>כשמשהו יוצא לא נכון</h2>
+ <div class="two"><div class="box"><p><strong>רהיט במקום הלא נכון:</strong> מוסיפים משפט שאומר מה אין שם. למשל:</p><div class="msg "><pre id="p7" lang="en" dir="ltr">There is no bed in the living room.</pre><div class="bar"><button data-copy="p7">העתקת המשפט</button></div></div></div><div class="box"><p><strong>המצלמה מסתובבת:</strong></p><div class="msg "><pre id="p8" lang="en" dir="ltr">It never turns left or right, never spins and never flies backward.</pre><div class="bar"><button data-copy="p8">העתקת המשפט</button></div></div></div><div class="box"><p><strong>המסדרון נגמר בקיר:</strong></p><div class="msg "><pre id="p9" lang="en" dir="ltr">There is no wall at the end of the hallway.</pre><div class="bar"><button data-copy="p9">העתקת המשפט</button></div></div></div></div>
+</div></section>
+</main>
+
+<footer class="end"><div class="in">
+ <div><a class="btn" href="https://www.instagram.com/roshinovic.automation/">לעקוב באינסטגרם</a></div>
+ <img src="../dashboard/a/logo.webp" loading="lazy" width="660" height="876" alt="רושינוביץ, אוטומציה לעסקים">
+</div></footer>
+<div class="sr" role="status" id="say"></div>
+
+<script>
+for(const m of document.querySelectorAll('.long')){const b=m.querySelector('.more'),set=o=>{m.classList.toggle('shut',!o);b.ariaExpanded=o;b.textContent=o?'לסגירת ההוראה':'להצגת ההוראה המלאה'};
+ b.hidden=false;set(false);b.onclick=()=>{const o=m.classList.contains('shut');set(o);if(!o)m.scrollIntoView({block:'nearest'})}}
+for(const b of document.querySelectorAll('[data-copy]')){const was=b.textContent,x=was.slice(6);b.onclick=async()=>{const p=document.getElementById(b.dataset.copy);
+ try{await navigator.clipboard.writeText(p.textContent);b.textContent=x+' '+(x==='ההוראה'?'הועתקה':'הועתק')}
+ catch{p.parentElement.querySelector('.more[aria-expanded=false]')?.click();getSelection().selectAllChildren(p);b.textContent='הטקסט מסומן, העתיקו אותו'}
+ document.getElementById('say').textContent=b.textContent;
+ setTimeout(()=>{b.textContent=was;document.getElementById('say').textContent=''},2500)}}
+</script>
+</body></html>
