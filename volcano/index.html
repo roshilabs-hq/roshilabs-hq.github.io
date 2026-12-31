@@ -56,6 +56,7 @@ figure+figure figcaption{background:var(--orange);color:#1c0d02}
 .end{background:var(--orange);color:#1c0d02;padding:clamp(40px,7vw,80px) 0}
 .end .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:30px;align-items:center}
 .end img{border-radius:18px;width:min(100%,330px);margin-inline:auto}.end p{font-size:20px;margin-top:16px}
+.end .lic{font-size:16px}.lic a{display:inline-block;padding:10px 0}
 .end .btn{background:#1c0d02;color:#fff;margin-top:6px}
 @media(max-width:350px){a .en{font-size:15px}}
 @media(max-width:600px){section::before{height:50px}.word{padding:20px 16px}.bar button{width:100%}}
@@ -88,9 +89,9 @@ figure+figure figcaption{background:var(--orange);color:#1c0d02}
  <h2>מה זה, ומה זה לא</h2>
  <div class="two">
   <div class="box"><p>Claude כותב קוד (<span class="en">three.js</span>) שמציג סצנת תלת-ממד בדפדפן. הוא לא מייצר סרטון.</p></div>
-  <div class="box"><p>הוא לא ממציא צורות. כמו שכתוב בערכה, קופסה תישאר קופסה חלודה. בשביל מכונית מפורטת צריך מודל.</p></div>
+  <div class="box"><p>הוא לא ממציא צורות. קופסה תישאר קופסה חלודה. בשביל מכונית מפורטת צריך מודל.</p></div>
   <div class="box"><p>את הסריקות של הסלעים, האדמה והשמיים Claude מוריד לבד, בחינם, <span class="nb">מ-<span class="en">Poly Haven</span></span>. בהרצה שלנו זה היה 18MB.</p></div>
-  <div class="box"><p>התמונות כאן צולמו בסצנה המלאה מהסרטון, שבנויה על הערכה <span class="en">Volcano Rally</span>. מי שמתחיל מאפס עם המשפטים האלה יקבל סצנה פשוטה יותר, עם אותם עשרה שינויים.</p></div>
+  <div class="box"><p>התמונות כאן צולמו בסצנה המלאה מהסרטון. מי שמתחיל מאפס עם המשפטים האלה יקבל סצנה פשוטה יותר, עם אותם עשרה שינויים.</p></div>
  </div>
 </div></section>
 
@@ -100,13 +101,12 @@ figure+figure figcaption{background:var(--orange);color:#1c0d02}
   <div class="box"><ol>
    <li>מחשב עם <span class="en">Claude Code</span>. צ'אט רגיל לא מספיק, כי צריך להוריד קבצים ולשמור אותם בתיקייה.<p class="pay"><strong>צריך מנוי בתשלום:</strong> חשבון חינם לא כולל את <span class="en">Claude Code</span>. המנוי הזול ביותר שכולל אותו הוא Pro, ב-20 דולר לחודש (נכון ל-31.12.2026). כל השלבים כאן הורצו עם המודל Sonnet.</p></li>
    <li>תיקייה ריקה.</li>
-   <li>את המודל של המכונית, קובץ אחד בחינם: <a href="https://github.com/aiuniqreate/volcano-rally/raw/main/example/rally.glb"><span class="en">rally.glb</span></a>. לוחצים על הקישור, הקובץ יורד, ושמים אותו בתיקייה.</li>
+   <li>את המודל של המכונית, קובץ אחד בחינם: <a href="a/rally.glb" download><span class="en">rally.glb</span></a>. לוחצים על הקישור, הקובץ יורד, ושמים אותו בתיקייה.</li>
   </ol></div>
   <div class="box"><p><strong>איך רואים את התוצאה:</strong> לחיצה כפולה על הקובץ לא תספיק משלב 1 והלאה. כותבים <span class="nb">ל-<span class="en">Claude</span></span>: "תריץ שרת מקומי ותפתח לי את הדף בדפדפן."</p></div>
  </div>
  <div class="notes">
   <p><strong>על מה נבדק:</strong> <span class="en">Windows 11</span>, דפדפן Chrome, כרטיס מסך <span class="en">GTX 1660 Ti</span>, 31.12.2026. בלי כרטיס מסך זה יהיה איטי מאוד, בעיקר משלב 7.</p>
-  <p><strong>רוצים לראות את הסצנה המלאה?</strong> היא בערכה: <a href="https://github.com/aiuniqreate/volcano-rally" target="_blank" rel="noopener"><span class="en" dir="ltr">github.com/aiuniqreate/volcano-rally</span></a>. לפי הכתוב שם, היא נבדקה <span class="nb">ב-<span class="en">Chrome</span></span> על Mac ולא <span class="nb">ב-<span class="en">Windows</span></span>.</p>
  </div>
 </div></section>
 
@@ -184,10 +184,8 @@ figure+figure figcaption{background:var(--orange);color:#1c0d02}
 </main>
 
 <footer class="end"><div class="in">
- <div><h2>קרדיט</h2>
- <p><span dir="ltr">Made with <span class="en">Volcano Rally</span> by AIUNIQreate</span><br><a href="https://github.com/aiuniqreate/volcano-rally" target="_blank" rel="noopener"><span class="en" dir="ltr">github.com/aiuniqreate/volcano-rally</span></a></p>
- <p>הסצנה, המודלים ועשר המילים שלהם, ברישיון MIT. מי שמעתיק את הקוד או את המודלים שומר את הודעת זכויות היוצרים שבערכה. השם והלוגו שלהם לא כלולים ברישיון.</p>
- <a class="btn" href="https://www.instagram.com/roshinovic.automation/">לעקוב באינסטגרם</a></div>
+ <div><a class="btn" href="https://www.instagram.com/roshinovic.automation/">לעקוב באינסטגרם</a>
+ <p class="lic"><a href="a/LICENSE.txt">רישיונות</a>. המודל שונה: הוסר הכיתוב מהספוילר.</p></div>
  <img src="../dashboard/a/logo.webp" loading="lazy" width="660" height="876" alt="רושינוביץ, אוטומציה לעסקים">
 </div></footer>
 <div class="sr" role="status" id="say"></div>
