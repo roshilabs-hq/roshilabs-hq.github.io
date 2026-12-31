@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>עשר מילים שהופכות סצנה של צעצוע לסצנה של סרט</title>
+<meta name="description" content="&quot;תעשה שייראה אמיתי&quot; משאיר ל-Claude לנחש. כל מילה כאן אומרת לו לשנות דבר אחד.">
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:Karantina;font-weight:700;font-display:swap;src:url(../dashboard/a/karantina-he.woff2);unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:Karantina;font-weight:700;font-display:swap;src:url(../dashboard/a/karantina-la.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:Assistant;font-weight:400 800;font-display:swap;src:url(../dashboard/a/assistant-he.woff2);unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:Assistant;font-weight:400 800;font-display:swap;src:url(../dashboard/a/assistant-la.woff2);unicode-range:U+0000-00FF}
+:root{color-scheme:light;--ink:#1c2340;--sky:#8ed0f4;--orange:#ff5a0a;--teal:#12807d;--gold:#f3bd3a;--red:#c42f45;--navy:#1d3f7a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:18px/1.6 Assistant,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Karantina,Assistant,Arial,sans-serif;font-weight:700;margin:0;text-wrap:balance}
+h1{font-size:clamp(58px,11vw,128px);line-height:.86}
+h2{font-size:clamp(42px,6.4vw,72px);line-height:.95}
+h3{font-size:32px;line-height:1.05}
+p{margin:0 0 14px;max-width:62ch}ul,ol{margin:0;padding-inline-start:22px}li{margin-bottom:10px}
+img{display:block;max-width:100%;height:auto}
+.in{width:min(1120px,100% - 36px);margin-inline:auto}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+button,.btn{font:700 18px/1.2 Assistant,Arial,sans-serif;min-height:48px;padding:12px 22px;border:0;border-radius:12px;background:var(--orange);color:#1c0d02;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.top{display:flex;justify-content:space-between;align-items:center;padding-block:14px;font-weight:700}
+.top a{color:inherit;text-decoration:none;display:flex;align-items:center;gap:9px}.top svg{width:34px;height:34px}
+section{position:relative;padding-bottom:clamp(44px,7vw,84px)}
+section::before{content:"";display:block;height:62px;margin-bottom:clamp(26px,4vw,46px);background:repeating-linear-gradient(90deg,var(--c) 0 44px,#fff 44px 88px);-webkit-mask:linear-gradient(#000 0 0) top/100% 40px no-repeat,radial-gradient(circle 22px at 22px 0,#000 97%,#0000) bottom/44px 22px repeat-x;mask:linear-gradient(#000 0 0) top/100% 40px no-repeat,radial-gradient(circle 22px at 22px 0,#000 97%,#0000) bottom/44px 22px repeat-x;filter:drop-shadow(0 5px 4px #0003)}
+.sign{display:inline-block;background:var(--c);color:#fff;font:700 28px/1 Karantina,Arial,sans-serif;padding:7px 16px 8px;border-radius:7px;margin-bottom:12px}
+h2+p,h2+.two{margin-top:20px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px}
+.box{background:#fff;border-radius:18px;padding:22px}.box p:last-child{margin:0}
+.hero{background:linear-gradient(#5fb6ec,#a8dcf7 55%,#ffe9c4);overflow:hidden}
+.hero .txt{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:26px 40px;align-items:center;padding-block:clamp(14px,4vw,44px) clamp(36px,5vw,60px)}
+.hero p{font-size:20px;margin-top:20px}
+.get{--c:var(--orange);background:#fff3d6}.s1{--c:var(--teal);background:#d3f0ea}.s2{--c:var(--red);background:#ffdfe0}
+.en,.nb{white-space:nowrap}.en{unicode-bidi:isolate}
+.get .two{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.pay{background:var(--gold);border-radius:12px;padding:12px 14px;margin:12px 0 4px}
+a{color:inherit;text-underline-offset:3px}
+.box ol,.box ul{margin:0}.notes p{margin:16px 0 0}
+
+/* מילה: טקסט ומשפט, ולידם לפני ואחרי */
+.words{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:22px}
+.word{background:#fff;border-radius:18px;padding:22px;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px 34px;align-items:center}
+.word h3{font-size:clamp(28px,9.6vw,52px);line-height:1;margin-bottom:12px}.word .sign{min-width:46px;text-align:center}
+.word p{margin:0}
+.msg{background:var(--ink);color:#fff;border-radius:18px;overflow:hidden;margin:16px 0}
+.msg pre{margin:0;padding:18px;white-space:pre-wrap;overflow-wrap:anywhere;font:17px/1.6 Assistant,Arial,sans-serif}
+.msg b{color:var(--gold)}.msg :focus-visible{outline-color:var(--gold);outline-offset:-4px}
+.bar{padding:12px 18px;background:#2b3460}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:560px;width:100%;margin-inline:auto}
+figure{margin:0;position:relative}figure img{width:100%;border-radius:12px}
+figcaption{position:absolute;top:8px;inset-inline-start:8px;background:var(--ink);color:#fff;font-weight:700;font-size:16px;line-height:1.2;padding:4px 10px 5px;border-radius:7px}
+figure+figure figcaption{background:var(--orange);color:#1c0d02}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+.end{background:var(--orange);color:#1c0d02;padding:clamp(40px,7vw,80px) 0}
+.end .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:30px;align-items:center}
+.end img{border-radius:18px;width:min(100%,330px);margin-inline:auto}.end p{font-size:20px;margin-top:16px}
+.end .btn{background:#1c0d02;color:#fff;margin-top:6px}
+@media(max-width:350px){a .en{font-size:15px}}
+@media(max-width:600px){section::before{height:50px}.word{padding:20px 16px}.bar button{width:100%}}
+</style></head><body>
+
+<div class="hero">
+ <header class="top in"><a href="https://roshinovic.co.il"><svg viewBox="96 112 304 290" xmlns="http://www.w3.org/2000/svg"
+     aria-hidden="true">
+  
+  <g stroke-linecap="round" fill="none">
+    <g stroke="#2e2e33" stroke-width="30">
+      <line x1="150" y1="150" x2="150" y2="362"/>
+      <line x1="214" y1="150" x2="214" y2="362"/>
+      <line x1="278" y1="150" x2="278" y2="362"/>
+      <line x1="342" y1="150" x2="342" y2="362"/>
+    </g>
+    <line x1="118" y1="378" x2="378" y2="136" stroke="#c2261a" stroke-width="32"/>
+  </g>
+</svg>
+רושינוביץ</a></header>
+ <div class="txt in">
+  <div><h1>עשר מילים שהופכות סצנה של צעצוע לסצנה של סרט</h1>
+  <p>"תעשה שייראה אמיתי" משאיר <span class="nb">ל-<span class="en">Claude</span></span> לנחש. כל מילה כאן אומרת לו לשנות דבר אחד.</p></div>
+  <div class="pair"><figure><img src="a/01-before.webp" width="540" height="960" alt="מכונית כחולה מקופסאות מול הר געש כתום, בצבעים חלקים"><figcaption>לפני</figcaption></figure><figure><img src="a/10-after.webp" width="540" height="960" alt="אותה סצנה אחרי עשר המילים: מכונית חלודה מעלה אבק מול הר געש מעשן"><figcaption>אחרי</figcaption></figure></div>
+ </div>
+</div>
+
+<main>
+<section class="get"><div class="in">
+ <h2>מה זה, ומה זה לא</h2>
+ <div class="two">
+  <div class="box"><p>Claude כותב קוד (<span class="en">three.js</span>) שמציג סצנת תלת-ממד בדפדפן. הוא לא מייצר סרטון.</p></div>
+  <div class="box"><p>הוא לא ממציא צורות. כמו שכתוב בערכה, קופסה תישאר קופסה חלודה. בשביל מכונית מפורטת צריך מודל.</p></div>
+  <div class="box"><p>את הסריקות של הסלעים, האדמה והשמיים Claude מוריד לבד, בחינם, <span class="nb">מ-<span class="en">Poly Haven</span></span>. בהרצה שלנו זה היה 18MB.</p></div>
+  <div class="box"><p>התמונות כאן צולמו בסצנה המלאה מהסרטון, שבנויה על הערכה <span class="en">Volcano Rally</span>. מי שמתחיל מאפס עם המשפטים האלה יקבל סצנה פשוטה יותר, עם אותם עשרה שינויים.</p></div>
+ </div>
+</div></section>
+
+<section class="s1"><div class="in">
+ <h2>מה צריך</h2>
+ <div class="two">
+  <div class="box"><ol>
+   <li>מחשב עם <span class="en">Claude Code</span>. צ'אט רגיל לא מספיק, כי צריך להוריד קבצים ולשמור אותם בתיקייה.<p class="pay"><strong>צריך מנוי בתשלום:</strong> חשבון חינם לא כולל את <span class="en">Claude Code</span>. המנוי הזול ביותר שכולל אותו הוא Pro, ב-20 דולר לחודש (נכון ל-31.12.2026). כל השלבים כאן הורצו עם המודל Sonnet.</p></li>
+   <li>תיקייה ריקה.</li>
+   <li>את המודל של המכונית, קובץ אחד בחינם: <a href="https://github.com/aiuniqreate/volcano-rally/blob/main/example/rally.glb" target="_blank" rel="noopener"><span class="en">rally.glb</span></a>. לוחצים על הורדה ושמים אותו בתיקייה.</li>
+  </ol></div>
+  <div class="box"><p><strong>איך רואים את התוצאה:</strong> לחיצה כפולה על הקובץ לא תספיק משלב 1 והלאה. כותבים <span class="nb">ל-<span class="en">Claude</span></span>: "תריץ שרת מקומי ותפתח לי את הדף בדפדפן."</p></div>
+ </div>
+ <div class="notes">
+  <p><strong>על מה נבדק:</strong> <span class="en">Windows 11</span>, דפדפן Chrome, כרטיס מסך <span class="en">GTX 1660 Ti</span>, 31.12.2026. בלי כרטיס מסך זה יהיה איטי מאוד, בעיקר משלב 7.</p>
+  <p><strong>רוצים לראות את הסצנה המלאה?</strong> היא בערכה: <a href="https://github.com/aiuniqreate/volcano-rally" target="_blank" rel="noopener"><span class="en" dir="ltr">github.com/aiuniqreate/volcano-rally</span></a>. לפי הכתוב שם, היא נבדקה <span class="nb">ב-<span class="en">Chrome</span></span> על Mac ולא <span class="nb">ב-<span class="en">Windows</span></span>.</p>
+ </div>
+</div></section>
+
+<section class="s2"><div class="in">
+ <h2>עשר המילים</h2>
+ <p>מדביקים משפט אחד בכל פעם, ומסתכלים על התמונה לפני שממשיכים. אם משהו לא יצא, אומרים <span class="nb">ל-<span class="en">Claude</span></span> במילים רגילות מה לא נראה טוב, ורק אז עוברים למילה הבאה.</p>
+ <ol class="words">
+  <li class="word"><div>
+   <span class="sign">0</span><h3 id="w0">הצעצוע</h3>
+   <p><strong>מה זה עושה:</strong> בונה את נקודת ההתחלה, כדי שיהיה מה לשפר. מי שיש לו סצנה משלו מדלג.</p>
+   <div class="msg"><pre id="p0" tabindex="0" aria-labelledby="w0">תבנה סצנת three.js פשוטה בקובץ index.html אחד: מכונית כחולה מקופסאות שנוסעת על כביש ומחליקה קצת מצד לצד, אדמה צהובה, סלעים אפורים משני הצדדים, והר געש בצורת חרוט כתום מאחור, עם הרבה שמיים מעליו. צבעים חלקים, בלי צללים ובלי טקסטורות. המצלמה נמוכה, מאחורי המכונית.</pre><div class="bar"><button data-copy="p0" aria-describedby="w0">העתקת המשפט</button></div></div>
+   <p><strong>מה רואים אחרי:</strong> מכונית מקופסאות, סלעים אפורים, חרוט כתום ושמיים חלקים.</p></div></li>
+  <li class="word"><div>
+   <span class="sign">1</span><h3 id="w1"><span class="en" dir="ltr">Photogrammetry</span></h3>
+   <p><strong>מה היא עושה:</strong> מחליפה משטחים חלקים בסלעים ובקרקע שנסרקו במציאות.</p>
+   <div class="msg"><pre id="p1" tabindex="0" aria-labelledby="w1"><b class="en">Photogrammetry</b>: תחליף את הסלעים, את האדמה ואת הכביש בסריקות חינמיות (CC0) מ-polyhaven.com. אדמה יבשה וסלעים כהים כמו ליד הר געש, בלי דשא, ודרך עפר במקום אספלט.</pre><div class="bar"><button data-copy="p1" aria-describedby="w1">העתקת המשפט</button></div></div>
+   <p><strong>מה רואים אחרי:</strong> אדמה חומה, דרך עפר וסלעים כהים במקום הצבעים החלקים.</p></div>
+   <div class="pair"><figure><img src="a/01-before.webp" width="540" height="960" loading="lazy" alt="הסצנה לפני Photogrammetry"><figcaption>לפני</figcaption></figure><figure><img src="a/01-after.webp" width="540" height="960" loading="lazy" alt="הסצנה אחרי Photogrammetry"><figcaption>אחרי</figcaption></figure></div></li>
+  <li class="word"><div>
+   <span class="sign">2</span><h3 id="w2"><span class="en" dir="ltr">High-Poly Models</span></h3>
+   <p><strong>מה היא עושה:</strong> מחליפה קופסאות במודל עם פרטים. Claude לא ימציא את הצורה, ולכן מצרפים לו את <span class="en">rally.glb</span>.</p>
+   <div class="msg"><pre id="p2" tabindex="0" aria-labelledby="w2"><b class="en">High poly</b>: תשתמש במודל המפורט שצירפתי. פינות מעוגלות, חלקים נפרדים, וחריצים אמיתיים בצמיגים.</pre><div class="bar"><button data-copy="p2" aria-describedby="w2">העתקת המשפט</button></div></div>
+   <p><strong>מה רואים אחרי:</strong> מכונית עם פנסים, ספוילר וחלקים נפרדים.</p></div>
+   <div class="pair"><figure><img src="a/02-before.webp" width="540" height="960" loading="lazy" alt="הסצנה לפני High-Poly Models"><figcaption>לפני</figcaption></figure><figure><img src="a/02-after.webp" width="540" height="960" loading="lazy" alt="הסצנה אחרי High-Poly Models"><figcaption>אחרי</figcaption></figure></div></li>
+  <li class="word"><div>
+   <span class="sign">3</span><h3 id="w3"><span class="en" dir="ltr">Ridged Noise</span></h3>
+   <p><strong>מה היא עושה:</strong> חורצת את החרוט עד שהוא נראה כמו הר.</p>
+   <div class="msg"><pre id="p3" tabindex="0" aria-labelledby="w3"><b class="en">Ridged noise</b>: תחרוץ ערוצים בהר הגעש, שלא ייראה כמו חרוט, ותכסה אותו בסלע סרוק במקום הכתום.</pre><div class="bar"><button data-copy="p3" aria-describedby="w3">העתקת המשפט</button></div></div>
+   <p><strong>מה רואים אחרי:</strong> הר סלע עם חריצים ולוע, במקום משולש כתום.</p></div>
+   <div class="pair"><figure><img src="a/03-before.webp" width="540" height="960" loading="lazy" alt="הסצנה לפני Ridged Noise"><figcaption>לפני</figcaption></figure><figure><img src="a/03-after.webp" width="540" height="960" loading="lazy" alt="הסצנה אחרי Ridged Noise"><figcaption>אחרי</figcaption></figure></div></li>
+  <li class="word"><div>
+   <span class="sign">4</span><h3 id="w4"><span class="en" dir="ltr">HDRI Lighting</span></h3>
+   <p><strong>מה היא עושה:</strong> מאירה את הסצנה לפי צילום של שמיים אמיתיים.</p>
+   <div class="msg"><pre id="p4" tabindex="0" aria-labelledby="w4"><b class="en">HDRI</b>: תאיר את הסצנה עם צילום של שמיים אמיתיים, ותתאים אליו את כיוון השמש.</pre><div class="bar"><button data-copy="p4" aria-describedby="w4">העתקת המשפט</button></div></div>
+   <p><strong>מה רואים אחרי:</strong> שמיים אמיתיים, וכל הצבעים בסצנה משתנים.</p></div>
+   <div class="pair"><figure><img src="a/04-before.webp" width="540" height="960" loading="lazy" alt="הסצנה לפני HDRI Lighting"><figcaption>לפני</figcaption></figure><figure><img src="a/04-after.webp" width="540" height="960" loading="lazy" alt="הסצנה אחרי HDRI Lighting"><figcaption>אחרי</figcaption></figure></div></li>
+  <li class="word"><div>
+   <span class="sign">5</span><h3 id="w5"><span class="en" dir="ltr">Shadow Maps</span></h3>
+   <p><strong>מה היא עושה:</strong> מוסיפה צל מתחת לדברים, כדי שלא ייראו מרחפים.</p>
+   <div class="msg"><pre id="p5" tabindex="0" aria-labelledby="w5"><b class="en">Shadow maps</b>: צל אחד חד מהשמש, וצל רך במקום שבו הגלגלים נוגעים בקרקע.</pre><div class="bar"><button data-copy="p5" aria-describedby="w5">העתקת המשפט</button></div></div>
+   <p><strong>מה רואים אחרי:</strong> המכונית יושבת על הקרקע ולא מרחפת.</p></div>
+   <div class="pair"><figure><img src="a/05-before.webp" width="540" height="960" loading="lazy" alt="הסצנה לפני Shadow Maps"><figcaption>לפני</figcaption></figure><figure><img src="a/05-after.webp" width="540" height="960" loading="lazy" alt="הסצנה אחרי Shadow Maps"><figcaption>אחרי</figcaption></figure></div></li>
+  <li class="word"><div>
+   <span class="sign">6</span><h3 id="w6"><span class="en" dir="ltr">Edge Wear</span></h3>
+   <p><strong>מה היא עושה:</strong> מלכלכת ומשפשפת את מה שנראה חדש מדי.</p>
+   <div class="msg"><pre id="p6" tabindex="0" aria-labelledby="w6"><b class="en">Edge wear</b>: תוסיף חלודה, צבע מתקלף בקצוות ואבק בחלק התחתון.</pre><div class="bar"><button data-copy="p6" aria-describedby="w6">העתקת המשפט</button></div></div>
+   <p><strong>מה רואים אחרי:</strong> חלודה ושריטות, והצבע כבר לא חדש.</p></div>
+   <div class="pair"><figure><img src="a/06-before.webp" width="540" height="960" loading="lazy" alt="הסצנה לפני Edge Wear"><figcaption>לפני</figcaption></figure><figure><img src="a/06-after.webp" width="540" height="960" loading="lazy" alt="הסצנה אחרי Edge Wear"><figcaption>אחרי</figcaption></figure></div></li>
+  <li class="word"><div>
+   <span class="sign">7</span><h3 id="w7"><span class="en" dir="ltr">Volumetric Smoke</span></h3>
+   <p><strong>מה היא עושה:</strong> מוסיפה עשן עם נפח, שהאור עובר בו.</p>
+   <div class="msg"><pre id="p7" tabindex="0" aria-labelledby="w7"><b class="en">Volumetric smoke</b>: עשן תלת-ממדי אמיתי שיוצא מההר, מואר על ידי השמש.</pre><div class="bar"><button data-copy="p7" aria-describedby="w7">העתקת המשפט</button></div></div>
+   <p><strong>מה רואים אחרי:</strong> עשן יוצא מההר.</p></div>
+   <div class="pair"><figure><img src="a/07-before.webp" width="540" height="960" loading="lazy" alt="הסצנה לפני Volumetric Smoke"><figcaption>לפני</figcaption></figure><figure><img src="a/07-after.webp" width="540" height="960" loading="lazy" alt="הסצנה אחרי Volumetric Smoke"><figcaption>אחרי</figcaption></figure></div></li>
+  <li class="word"><div>
+   <span class="sign">8</span><h3 id="w8"><span class="en" dir="ltr">Skid Decals</span></h3>
+   <p><strong>מה היא עושה:</strong> מוסיפה סימני צמיגים על הדרך.</p>
+   <div class="msg"><pre id="p8" tabindex="0" aria-labelledby="w8"><b class="en">Skid decals</b>: סימני צמיגים שנגמרים בגלגלים האחוריים ומתרחבים בהחלקה.</pre><div class="bar"><button data-copy="p8" aria-describedby="w8">העתקת המשפט</button></div></div>
+   <p><strong>מה רואים אחרי:</strong> סימני צמיגים מאחורי המכונית. רואים אותם הכי טוב כשהיא מחליקה.</p></div>
+   <div class="pair"><figure><img src="a/08-before.webp" width="540" height="960" loading="lazy" alt="הסצנה לפני Skid Decals"><figcaption>לפני</figcaption></figure><figure><img src="a/08-after.webp" width="540" height="960" loading="lazy" alt="הסצנה אחרי Skid Decals"><figcaption>אחרי</figcaption></figure></div></li>
+  <li class="word"><div>
+   <span class="sign">9</span><h3 id="w9"><span class="en" dir="ltr">Instanced Particles</span></h3>
+   <p><strong>מה היא עושה:</strong> מוסיפה עפר ואבנים שעפים.</p>
+   <div class="msg"><pre id="p9" tabindex="0" aria-labelledby="w9"><b class="en">Instanced particles</b>: ענן אבק, עפר ואבנים קטנות שנזרקים מהצמיגים האחוריים.</pre><div class="bar"><button data-copy="p9" aria-describedby="w9">העתקת המשפט</button></div></div>
+   <p><strong>מה רואים אחרי:</strong> ענן אבק ואבנים מאחורי הגלגלים.</p></div>
+   <div class="pair"><figure><img src="a/09-before.webp" width="540" height="960" loading="lazy" alt="הסצנה לפני Instanced Particles"><figcaption>לפני</figcaption></figure><figure><img src="a/09-after.webp" width="540" height="960" loading="lazy" alt="הסצנה אחרי Instanced Particles"><figcaption>אחרי</figcaption></figure></div></li>
+  <li class="word"><div>
+   <span class="sign">10</span><h3 id="w10"><span class="en" dir="ltr">Motion Blur + Color Grade</span></h3>
+   <p><strong>מה היא עושה:</strong> מורחת את הדרך ומסדרת את הצבעים.</p>
+   <div class="msg"><pre id="p10" tabindex="0" aria-labelledby="w10"><b class="en">Motion blur + color grade</b>: תטשטש את הדרך, תשאיר את המכונית חדה, תעמיק את השחורים ותן לתמונה גוון חם.</pre><div class="bar"><button data-copy="p10" aria-describedby="w10">העתקת המשפט</button></div></div>
+   <p><strong>מה רואים אחרי:</strong> הדרך נמרחת, המכונית נשארת חדה, והכול מקבל גוון חם.</p></div>
+   <div class="pair"><figure><img src="a/10-before.webp" width="540" height="960" loading="lazy" alt="הסצנה לפני Motion Blur + Color Grade"><figcaption>לפני</figcaption></figure><figure><img src="a/10-after.webp" width="540" height="960" loading="lazy" alt="הסצנה אחרי Motion Blur + Color Grade"><figcaption>אחרי</figcaption></figure></div></li>
+ </ol>
+</div></section>
+</main>
+
+<footer class="end"><div class="in">
+ <div><h2>קרדיט</h2>
+ <p><span dir="ltr">Made with <span class="en">Volcano Rally</span> by AIUNIQreate</span><br><a href="https://github.com/aiuniqreate/volcano-rally" target="_blank" rel="noopener"><span class="en" dir="ltr">github.com/aiuniqreate/volcano-rally</span></a></p>
+ <p>הסצנה, המודלים ועשר המילים שלהם, ברישיון MIT. מי שמעתיק את הקוד או את המודלים שומר את הודעת זכויות היוצרים שבערכה. השם והלוגו שלהם לא כלולים ברישיון.</p>
+ <a class="btn" href="https://www.instagram.com/roshinovic.automation/">לעקוב באינסטגרם</a></div>
+ <img src="../dashboard/a/logo.webp" loading="lazy" width="660" height="876" alt="רושינוביץ, אוטומציה לעסקים">
+</div></footer>
+<div class="sr" role="status" id="say"></div>
+
+<script>
+for(const b of document.querySelectorAll('[data-copy]'))b.onclick=async()=>{const p=document.getElementById(b.dataset.copy);
+ try{await navigator.clipboard.writeText(p.textContent);b.textContent='המשפט הועתק'}
+ catch{getSelection().selectAllChildren(p);b.textContent='המשפט מסומן, העתיקו אותו'}
+ document.getElementById('say').textContent=b.textContent;
+ setTimeout(()=>{b.textContent='העתקת המשפט';document.getElementById('say').textContent=''},2500)};
+</script>
+</body></html>
