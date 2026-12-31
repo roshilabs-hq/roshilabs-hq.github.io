@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>עשר מילים שהופכות צעצוע לגשם בתל אביב</title>
+<meta name="description" content="&quot;תעשה שייראה אמיתי&quot; משאיר ל-Claude לנחש. כל מילה כאן אומרת לו לשנות דבר אחד. הגשם מגיע במילה התשיעית.">
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:Karantina;font-weight:700;font-display:swap;src:url(../dashboard/a/karantina-he.woff2);unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:Karantina;font-weight:700;font-display:swap;src:url(../dashboard/a/karantina-la.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:Assistant;font-weight:400 800;font-display:swap;src:url(../dashboard/a/assistant-he.woff2);unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:Assistant;font-weight:400 800;font-display:swap;src:url(../dashboard/a/assistant-la.woff2);unicode-range:U+0000-00FF}
+:root{color-scheme:light;--ink:#1c2340;--sky:#8ed0f4;--orange:#ff5a0a;--teal:#12807d;--gold:#f3bd3a;--red:#c42f45;--navy:#1d3f7a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:18px/1.6 Assistant,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Karantina,Assistant,Arial,sans-serif;font-weight:700;margin:0;text-wrap:balance}
+h1{font-size:clamp(58px,11vw,128px);line-height:.86}
+h2{font-size:clamp(42px,6.4vw,72px);line-height:.95}
+h3{font-size:32px;line-height:1.05}
+p{margin:0 0 14px;max-width:62ch}ul,ol{margin:0;padding-inline-start:22px}li{margin-bottom:10px}
+img{display:block;max-width:100%;height:auto}
+.in{width:min(1120px,100% - 36px);margin-inline:auto}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+button,.btn{font:700 18px/1.2 Assistant,Arial,sans-serif;min-height:48px;padding:12px 22px;border:0;border-radius:12px;background:var(--orange);color:#1c0d02;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.top{display:flex;justify-content:space-between;align-items:center;padding-block:14px;font-weight:700}
+.top a{color:inherit;text-decoration:none;display:flex;align-items:center;gap:9px}.top svg{width:34px;height:34px}
+section{position:relative;padding-bottom:clamp(44px,7vw,84px)}
+section::before{content:"";display:block;height:62px;margin-bottom:clamp(26px,4vw,46px);background:repeating-linear-gradient(90deg,var(--c) 0 44px,#fff 44px 88px);-webkit-mask:linear-gradient(#000 0 0) top/100% 40px no-repeat,radial-gradient(circle 22px at 22px 0,#000 97%,#0000) bottom/44px 22px repeat-x;mask:linear-gradient(#000 0 0) top/100% 40px no-repeat,radial-gradient(circle 22px at 22px 0,#000 97%,#0000) bottom/44px 22px repeat-x;filter:drop-shadow(0 5px 4px #0003)}
+.sign{display:inline-block;background:var(--c);color:#fff;font:700 28px/1 Karantina,Arial,sans-serif;padding:7px 16px 8px;border-radius:7px;margin-bottom:12px}
+h2+p,h2+.two{margin-top:20px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px}
+.box{background:#fff;border-radius:18px;padding:22px}.box p:last-child{margin:0}
+.hero{background:linear-gradient(#5fb6ec,#a8dcf7 55%,#ffe9c4);overflow:hidden}
+.hero .txt{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:26px 40px;align-items:center;padding-block:clamp(14px,4vw,44px) clamp(36px,5vw,60px)}
+.hero p{font-size:20px;margin-top:20px}
+.get{--c:var(--orange);background:#fff3d6}.s1{--c:var(--teal);background:#d3f0ea}.s2{--c:var(--red);background:#ffdfe0}
+.en,.nb{white-space:nowrap}.en{unicode-bidi:isolate}
+.get .two{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.pay{background:var(--gold);border-radius:12px;padding:12px 14px;margin:12px 0 4px}
+a{color:inherit;text-underline-offset:3px}
+.box ol,.box ul{margin:0}.notes p{margin:16px 0 0}
+
+/* מילה: טקסט ומשפט, ולידם לפני ואחרי */
+.words{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:22px}
+.word{background:#fff;border-radius:18px;padding:22px;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px 34px;align-items:center}
+.word h3{font-size:clamp(28px,9.6vw,52px);line-height:1;margin-bottom:12px}.word .sign{min-width:46px;text-align:center}
+.word p{margin:0}
+.msg{background:var(--ink);color:#fff;border-radius:18px;overflow:hidden;margin:16px 0}
+.msg pre{margin:0;padding:18px;white-space:pre-wrap;overflow-wrap:anywhere;font:17px/1.6 Assistant,Arial,sans-serif}
+.msg b{color:var(--gold)}.msg :focus-visible{outline-color:var(--gold);outline-offset:-4px}
+.bar{padding:12px 18px;background:#2b3460}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:560px;width:100%;margin-inline:auto}
+figure{margin:0;position:relative}figure img{width:100%;border-radius:12px}
+figcaption{position:absolute;top:8px;inset-inline-start:8px;background:var(--ink);color:#fff;font-weight:700;font-size:16px;line-height:1.2;padding:4px 10px 5px;border-radius:7px}
+figure+figure figcaption{background:var(--orange);color:#1c0d02}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+.end{background:var(--orange);color:#1c0d02;padding:clamp(40px,7vw,80px) 0}
+.end .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:30px;align-items:center}
+.end img{border-radius:18px;width:min(100%,330px);margin-inline:auto}.end p{font-size:20px;margin-top:16px}
+.end .lic{font-size:16px}.lic a{display:inline-block;padding:10px 0}
+.end .btn{background:#1c0d02;color:#fff;margin-top:6px}
+@media(max-width:350px){a .en{font-size:15px}}
+@media(max-width:600px){section::before{height:50px}.word{padding:20px 16px}.bar button{width:100%}}
+/* קטנוע: תמונות לרוחב, זו מעל זו */
+.hero{background:linear-gradient(#b7a8f2,#f3b7dc 58%,#ffe0bd)}
+.pair{grid-template-columns:1fr}
+.box li .more{margin:12px 0 4px}.word div>p+p{margin-top:12px}.lead p{margin:16px 0 0}
+.end h2+p{margin-bottom:22px}
+</style></head><body>
+
+<div class="hero">
+ <header class="top in"><a href="https://roshinovic.co.il"><svg viewBox="96 112 304 290" xmlns="http://www.w3.org/2000/svg"
+     aria-hidden="true">
+  
+  <g stroke-linecap="round" fill="none">
+    <g stroke="#2e2e33" stroke-width="30">
+      <line x1="150" y1="150" x2="150" y2="362"/>
+      <line x1="214" y1="150" x2="214" y2="362"/>
+      <line x1="278" y1="150" x2="278" y2="362"/>
+      <line x1="342" y1="150" x2="342" y2="362"/>
+    </g>
+    <line x1="118" y1="378" x2="378" y2="136" stroke="#c2261a" stroke-width="32"/>
+  </g>
+</svg>
+רושינוביץ</a></header>
+ <div class="txt in">
+  <div><h1>עשר מילים שהופכות צעצוע לגשם בתל אביב</h1>
+  <p>"תעשה שייראה אמיתי" משאיר <span class="nb">ל-<span class="en">Claude</span></span> לנחש. כל מילה כאן אומרת לו לשנות דבר אחד. הגשם מגיע במילה התשיעית.</p></div>
+  <div class="pair"><figure><img src="a/00.webp" width="960" height="540" alt="קטנוע מקופסאות כתומות ברחוב של קוביות לבנות, בצהריים"><figcaption>לפני</figcaption></figure><figure><img src="a/10.webp" width="960" height="540" alt="אותו רחוב אחרי עשר המילים: לילה, גשם ושלטי ניאון בעברית שמשתקפים בכביש"><figcaption>אחרי</figcaption></figure></div>
+ </div>
+</div>
+
+<main>
+<section class="get"><div class="in">
+ <h2>מה Claude עושה כאן</h2>
+ <div class="two">
+  <div class="box"><p>Claude כותב קוד (<span class="en">three.js</span>) שמציג רחוב בתלת-ממד בדפדפן. הוא לא מייצר סרטון.</p></div>
+  <div class="box"><p>לקטנוע מפורט הוא צריך מודל מוכן, ואתם מצרפים אותו.</p></div>
+  <div class="box"><p>את תמונות האספלט והקירות Claude מוריד לבד, בחינם, <span class="nb">מ-<span class="en">Poly Haven</span></span>.</p></div>
+  <div class="box"><p>הרחוב מומצא, בהשראת תל אביב. אפשר לבקש כל עיר וכל שלט.</p></div>
+  <div class="box"><p>התמונות כאן הן ממה שיצא לי עם המשפטים האלה, מתיקייה ריקה. הסצנה בסרטון מפורטת יותר, והיא לא חלק מהמדריך. אצלכם הרחוב ייצא קצת אחר, עם אותם עשרה שינויים.</p></div>
+ </div>
+</div></section>
+
+<section class="s1"><div class="in">
+ <h2>מה צריך</h2>
+ <div class="two">
+  <div class="box"><ol>
+   <li>מחשב עם <span class="en">Claude Code</span>. הדרך הפשוטה היא האפליקציה של Claude למחשב: <a href="https://claude.com/download"><span class="en">claude.com/download</span></a>, <span class="nb">ל-<span class="en">Windows</span></span> <span class="nb">ול-<span class="en">Mac</span></span>. צ'אט רגיל לא מספיק, כי צריך להוריד קבצים ולשמור אותם בתיקייה.<p class="pay"><strong>צריך מנוי בתשלום:</strong> חשבון חינם לא כולל את <span class="en">Claude Code</span>. המנוי הזול ביותר שכולל אותו הוא Pro, ב-20 דולר לחודש (נכון ל-31.12.2026). כל עשר המילים כאן הורצו עם המודל <span class="en">Sonnet 5.6</span>.</p></li>
+   <li>תיקייה ריקה. באפליקציה לוחצים בתפריט הצד על Code, בוחרים Local (המחשב שלכם), לוחצים <span class="en">Open folder</span> ובוחרים את התיקייה. שמות הכפתורים לפי התיעוד של Claude, נכון ל-31.12.2026.<p class="more"><span class="nb">כש-<span class="en">Claude</span></span> מבקש אישור לשנות קובץ או להריץ פקודה, קוראים ומאשרים.</p></li>
+   <li>המודל של הקטנוע והרוכב, קובץ אחד בחינם: <a href="a/scooter.glb" download>להורדת <span class="en">scooter.glb</span></a>. לוחצים על הקישור, הקובץ יורד, ושמים אותו בתיקייה.</li>
+  </ol></div>
+  <div class="box"><p><strong>איך רואים את התוצאה:</strong> אחרי שלב 0 כותבים <span class="nb">ל-<span class="en">Claude</span></span>: "תריץ שרת מקומי ותפתח לי את הדף <span class="nb">ב-<span class="en">Chrome</span></span>." לחיצה כפולה על הקובץ לא תספיק משלב 1 והלאה.</p><p><strong>על מה נבדק:</strong> <span class="en">Windows 11</span>, דפדפן Chrome, כרטיס מסך <span class="en">GTX 1660 Ti</span>, 31.12.2026. בלי כרטיס מסך זה יהיה איטי מאוד, בעיקר משלב 6.</p><p><strong>בטעינה הראשונה של שלב</strong> הדף יכול לקפוא לכ-10 שניות. מחכים, והוא מתחיל לזוז.</p></div>
+ </div>
+</div></section>
+
+<section class="s2"><div class="in">
+ <h2>עשר המילים</h2>
+ <div class="lead"><p>מדביקים משפט אחד בכל פעם בתיבת ההודעה, לוחצים Enter, מחכים <span class="nb">ש-<span class="en">Claude</span></span> יסיים, ומסתכלים על התמונה לפני שממשיכים. אם משהו לא יצא, אומרים <span class="nb">ל-<span class="en">Claude</span></span> במילים רגילות מה לא נראה טוב, ורק אז עוברים למילה הבאה.</p><p><strong>אם משהו לא מופיע בכלל:</strong> לוחצים F12 בדפדפן, פותחים את הלשונית Console, מעתיקים את השורות האדומות ומדביקים <span class="nb">ל-<span class="en">Claude</span></span>. מוסיפים לו מה חסר, למשל "לא רואים גשם". שורה אדומה עם המילה favicon לא חשובה.</p><p>לא מדלגים ולא מחליפים סדר: השלוליות של מילה 7 נבנות מהמראה של מילה 6.</p></div>
+ <ol class="words">
+  <li class="word"><div>
+   <span class="sign">0</span><h3 id="w0">הצעצוע</h3>
+   <p><strong>מה זה עושה:</strong> בונה את נקודת ההתחלה, כדי שיהיה מה לשפר. מי שיש לו סצנה משלו מדלג.</p>
+   <div class="msg"><pre id="p0" tabindex="0" aria-labelledby="w0">תבנה סצנת <span class="en">three.js</span> פשוטה בקובץ <span class="en">index.html</span> אחד: שליח על קטנוע, הכול מקופסאות כתומות, עם ארגז משלוחים מאחור. הוא נוסע ישר ברחוב ארוך בעיר, בצהריים, עם שמש ושמיים תכולים. משני הצדדים שורת בניינים מקוביות לבנות, עד ארבע קומות. צבעים חלקים, בלי שלטים, בלי צללים ובלי טקסטורות. המצלמה נמוכה, מאחורי הקטנוע, ונוסעת איתו באותה זווית כל הזמן.</pre><div class="bar"><button data-copy="p0" aria-describedby="w0">העתקת המשפט</button></div></div>
+   <p><strong>מה רואים אחרי:</strong> קטנוע מקופסאות כתומות, בניינים מקוביות לבנות ושמש.</p></div></li>
+  <li class="word"><div>
+   <span class="sign">1</span><h3 id="w1"><span class="en" dir="ltr">High-Poly Models</span></h3>
+   <p><strong>מה היא עושה:</strong> מחליפה קופסאות בצורות עם פרטים. Claude לא ימציא את הקטנוע, ולכן מצרפים לו את <span class="en">scooter.glb</span>.</p>
+   <div class="msg"><pre id="p1" tabindex="0" aria-labelledby="w1"><b class="en">High-poly models</b>: תחליף את הקטנוע והשליח במודל <span class="en">scooter.glb</span> שבתיקייה. לבניינים תוסיף מרפסות, תריסים, מזגנים וחנויות בקומת הקרקע, עם פינות מעוגלות. בינתיים תצבע הכול באפור אחיד, כמו פלסטלינה, ותשמור בצד את החומרים המקוריים של המודל.</pre><div class="bar"><button data-copy="p1" aria-describedby="w1">העתקת המשפט</button></div></div>
+   <p><strong>מה רואים אחרי:</strong> הכול אפור, אבל לקטנוע, לשליח ולבניינים יש צורה אמיתית.</p></div>
+   <div class="pair"><figure><img src="a/00.webp" width="960" height="540" loading="lazy" alt="הרחוב לפני High-Poly Models"><figcaption>לפני</figcaption></figure><figure><img src="a/01.webp" width="960" height="540" loading="lazy" alt="הרחוב אחרי High-Poly Models"><figcaption>אחרי</figcaption></figure></div></li>
+  <li class="word"><div>
+   <span class="sign">2</span><h3 id="w2"><span class="en" dir="ltr">PBR Textures</span></h3>
+   <p><strong>מה היא עושה:</strong> נותנת לכל משטח חומר: אספלט, בטון, ברזל, גומי.</p>
+   <div class="msg"><pre id="p2" tabindex="0" aria-labelledby="w2"><b class="en">PBR textures</b>: תחזיר לקטנוע ולשליח את החומרים המקוריים שלהם. לכביש ולקירות תוריד <span class="nb">מ-<span class="en">polyhaven.com</span></span> את הטקסטורות החינמיות <span class="en">asphalt_02</span> <span class="nb">ו-<span class="en">concrete_wall_008</span></span>, עם מפות צבע, normal <span class="nb">ו-<span class="en">roughness</span></span>. הקירות בהירים, הכביש יבש, והשמיים עכשיו אפורים ומעוננים. עדיין בלי שלטים.</pre><div class="bar"><button data-copy="p2" aria-describedby="w2">העתקת המשפט</button></div></div>
+   <p><strong>מה רואים אחרי:</strong> במקום אפור אחיד יש אספלט, קירות, ברזל וגומי. הרחוב עדיין כבוי, וזה בסדר. המילה הבאה מדליקה אותו.</p></div>
+   <div class="pair"><figure><img src="a/01.webp" width="960" height="540" loading="lazy" alt="הרחוב לפני PBR Textures"><figcaption>לפני</figcaption></figure><figure><img src="a/02.webp" width="960" height="540" loading="lazy" alt="הרחוב אחרי PBR Textures"><figcaption>אחרי</figcaption></figure></div></li>
+  <li class="word"><div>
+   <span class="sign">3</span><h3 id="w3"><span class="en" dir="ltr">Emissive Maps</span></h3>
+   <p><strong>מה היא עושה:</strong> גורמת לשלטים ולחלונות להאיר בעצמם. כאן גם יורד הלילה.</p>
+   <div class="msg"><pre id="p3" tabindex="0" aria-labelledby="w3"><b class="en">Emissive maps</b>: עכשיו לילה. תוסיף לחנויות שלטי ניאון גדולים וצבעוניים בעברית: שווארמה, קיוסק, פלאפל, מאפייה, פתוח 24 שעות. חלק מהשלטים לרוחב, וחלק לגובה, אות מתחת לאות. כל שלט, חלון וחלון ראווה מאיר בעצמו, והשלטים חזקים יותר מהחלונות. תוודא שהעברית נקראת מימין לשמאל ושהאותיות לא הפוכות. בלי שמות של עסקים אמיתיים.</pre><div class="bar"><button data-copy="p3" aria-describedby="w3">העתקת המשפט</button></div></div>
+   <p><strong>מה רואים אחרי:</strong> הרחוב חשוך, והשלטים בעברית דולקים.</p></div>
+   <div class="pair"><figure><img src="a/02.webp" width="960" height="540" loading="lazy" alt="הרחוב לפני Emissive Maps"><figcaption>לפני</figcaption></figure><figure><img src="a/03.webp" width="960" height="540" loading="lazy" alt="הרחוב אחרי Emissive Maps"><figcaption>אחרי</figcaption></figure></div></li>
+  <li class="word"><div>
+   <span class="sign">4</span><h3 id="w4"><span class="en" dir="ltr">Image-Based Lighting</span></h3>
+   <p><strong>מה היא עושה:</strong> מאירה את הקטנוע באור של הרחוב שסביבו.</p>
+   <div class="msg"><pre id="p4" tabindex="0" aria-labelledby="w4"><b class="en">Image-based lighting</b>: תצלם את הרחוב סביב הקטנוע עם CubeCamera, ותאיר בתמונה הזאת את הקטנוע ואת השליח. האור חזק מספיק כדי שיראו את הצבע של השלט הקרוב על הארגז, על המעיל ועל הקסדה, והצבע מתחלף כשהם עוברים לשלט הבא.</pre><div class="bar"><button data-copy="p4" aria-describedby="w4">העתקת המשפט</button></div></div>
+   <p><strong>מה רואים אחרי:</strong> הקטנוע והשליח מקבלים אור מהרחוב, והגוון על הארגז מתחלף משלט לשלט. בתמונה אחת זה עדין, בתנועה רואים יותר.</p></div>
+   <div class="pair"><figure><img src="a/03.webp" width="960" height="540" loading="lazy" alt="הרחוב לפני Image-Based Lighting"><figcaption>לפני</figcaption></figure><figure><img src="a/04.webp" width="960" height="540" loading="lazy" alt="הרחוב אחרי Image-Based Lighting"><figcaption>אחרי</figcaption></figure></div></li>
+  <li class="word"><div>
+   <span class="sign">5</span><h3 id="w5"><span class="en" dir="ltr">Soft Shadows</span></h3>
+   <p><strong>מה היא עושה:</strong> שמה צל מתחת לקטנוע, כדי שלא ייראה מרחף.</p>
+   <div class="msg"><pre id="p5" tabindex="0" aria-labelledby="w5"><b class="en">Soft shadows</b>: תוסיף לאורך המדרכה פנסי רחוב שעומדים במקום ולא נוסעים עם הקטנוע. כל פנס מטיל צל רך של הקטנוע על הכביש, והצל מחליק כשהקטנוע חולף לידו. במקום שבו הגלגלים נוגעים בכביש הצל כהה יותר.</pre><div class="bar"><button data-copy="p5" aria-describedby="w5">העתקת המשפט</button></div></div>
+   <p><strong>מה רואים אחרי:</strong> הקטנוע יושב על הכביש, והצל שלו מחליק כשהוא חולף ליד פנס.</p></div>
+   <div class="pair"><figure><img src="a/04.webp" width="960" height="540" loading="lazy" alt="הרחוב לפני Soft Shadows"><figcaption>לפני</figcaption></figure><figure><img src="a/05.webp" width="960" height="540" loading="lazy" alt="הרחוב אחרי Soft Shadows"><figcaption>אחרי</figcaption></figure></div></li>
+  <li class="word"><div>
+   <span class="sign">6</span><h3 id="w6"><span class="en" dir="ltr">Planar Reflection</span></h3>
+   <p><strong>מה היא עושה:</strong> הופכת את הכביש למראה.</p>
+   <div class="msg"><pre id="p6" tabindex="0" aria-labelledby="w6"><b class="en">Planar reflection</b>: תהפוך את כל הכביש למראה עם Reflector, כך שרואים בו הפוכים את הבניינים, את השלטים ואת הקטנוע. בשלב הזה המראה מושלמת, בלי טשטוש.</pre><div class="bar"><button data-copy="p6" aria-describedby="w6">העתקת המשפט</button></div></div>
+   <p><strong>מה רואים אחרי:</strong> הכביש נעלם, והרחוב תלוי הפוך מתחת לקטנוע. זה נראה מוגזם, וזה בסדר. המילה הבאה מתקנת.</p></div>
+   <div class="pair"><figure><img src="a/05.webp" width="960" height="540" loading="lazy" alt="הרחוב לפני Planar Reflection"><figcaption>לפני</figcaption></figure><figure><img src="a/06.webp" width="960" height="540" loading="lazy" alt="הרחוב אחרי Planar Reflection"><figcaption>אחרי</figcaption></figure></div></li>
+  <li class="word"><div>
+   <span class="sign">7</span><h3 id="w7"><span class="en" dir="ltr">Roughness Map</span></h3>
+   <p><strong>מה היא עושה:</strong> שוברת את המראה לשלוליות ולאספלט לח.</p>
+   <div class="msg"><pre id="p7" tabindex="0" aria-labelledby="w7"><b class="en">Roughness map</b>: תשבור את המראה. בשלוליות ההשתקפות חדה, וביניהן אספלט לח שההשתקפות בו מרוחה וחלשה. שיראו שוב שזה כביש.</pre><div class="bar"><button data-copy="p7" aria-describedby="w7">העתקת המשפט</button></div></div>
+   <p><strong>מה רואים אחרי:</strong> הכביש חוזר, רטוב, והשלטים משתקפים בעיקר בשלוליות.</p></div>
+   <div class="pair"><figure><img src="a/06.webp" width="960" height="540" loading="lazy" alt="הרחוב לפני Roughness Map"><figcaption>לפני</figcaption></figure><figure><img src="a/07.webp" width="960" height="540" loading="lazy" alt="הרחוב אחרי Roughness Map"><figcaption>אחרי</figcaption></figure></div></li>
+  <li class="word"><div>
+   <span class="sign">8</span><h3 id="w8"><span class="en" dir="ltr">Atmospheric Fog</span></h3>
+   <p><strong>מה היא עושה:</strong> מעלימה את הרחוק, ונותנת לרחוב עומק.</p>
+   <div class="msg"><pre id="p8" tabindex="0" aria-labelledby="w8"><b class="en">Atmospheric fog</b>: תוסיף ערפל סגול כהה שמעלים בהדרגה את סוף הרחוב. הקטנוע והשלטים הקרובים נשארים חדים.</pre><div class="bar"><button data-copy="p8" aria-describedby="w8">העתקת המשפט</button></div></div>
+   <p><strong>מה רואים אחרי:</strong> סוף הרחוב נעלם, והבניינים הקרובים בולטים.</p></div>
+   <div class="pair"><figure><img src="a/07.webp" width="960" height="540" loading="lazy" alt="הרחוב לפני Atmospheric Fog"><figcaption>לפני</figcaption></figure><figure><img src="a/08.webp" width="960" height="540" loading="lazy" alt="הרחוב אחרי Atmospheric Fog"><figcaption>אחרי</figcaption></figure></div></li>
+  <li class="word"><div>
+   <span class="sign">9</span><h3 id="w9"><span class="en" dir="ltr">GPU Particles</span></h3>
+   <p><strong>מה היא עושה:</strong> מורידה גשם.</p>
+   <div class="msg"><pre id="p9" tabindex="0" aria-labelledby="w9"><b class="en">GPU particles</b>: תוריד גשם. טיפות דקות, בהירות ושקופות שהאורות תופסים, בלי טיפות שחורות. רסס מים מהגלגל האחורי, נתזים דקים ושקופים ולא כדורים, וטבעות קטנות בשלוליות.</pre><div class="bar"><button data-copy="p9" aria-describedby="w9">העתקת המשפט</button></div></div>
+   <p><strong>מה רואים אחרי:</strong> יורד גשם, ומים ניתזים מהגלגל האחורי.</p>
+   <p><strong>לא יורד גשם?</strong> זה קרה לי בשתיים משלוש הפעמים, והודעה אחת תיקנה. כותבים <span class="nb">ל-<span class="en">Claude</span></span> "לא רואים גשם" ומדביקים את השורות האדומות <span class="nb">מה-<span class="en">Console</span></span> (F12).</p></div>
+   <div class="pair"><figure><img src="a/08.webp" width="960" height="540" loading="lazy" alt="הרחוב לפני GPU Particles"><figcaption>לפני</figcaption></figure><figure><img src="a/09.webp" width="960" height="540" loading="lazy" alt="הרחוב אחרי GPU Particles"><figcaption>אחרי</figcaption></figure></div></li>
+  <li class="word"><div>
+   <span class="sign">10</span><h3 id="w10"><span class="en" dir="ltr">Bloom + ACES</span></h3>
+   <p><strong>מה היא עושה:</strong> נותנת לאורות זוהר, ולצבעים מראה של סרט.</p>
+   <div class="msg"><pre id="p10" tabindex="0" aria-labelledby="w10"><b class="en">Bloom + ACES</b>: תוסיף זוהר רק לשלטים ולאורות, ואז ACES filmic tone mapping. הכתב על השלטים נשאר קריא, והשחורים נשארים עמוקים.</pre><div class="bar"><button data-copy="p10" aria-describedby="w10">העתקת המשפט</button></div></div>
+   <p><strong>מה רואים אחרי:</strong> השלטים מקבלים זוהר עדין, והשחורים עמוקים.</p></div>
+   <div class="pair"><figure><img src="a/09.webp" width="960" height="540" loading="lazy" alt="הרחוב לפני Bloom + ACES"><figcaption>לפני</figcaption></figure><figure><img src="a/10.webp" width="960" height="540" loading="lazy" alt="הרחוב אחרי Bloom + ACES"><figcaption>אחרי</figcaption></figure></div></li>
+ </ol>
+</div></section>
+</main>
+
+<footer class="end"><div class="in">
+ <div><h2>הגעתם לגשם</h2>
+ <p>הרחוב נשאר אצלכם בתיקייה, ואפשר להמשיך לבקש: עיר אחרת, שלטים אחרים, שעה אחרת. ספרו לי בתגובה לסרטון איזו עיר בחרתם.</p>
+ <a class="btn" href="https://www.instagram.com/roshinovic.automation/">לעקוב באינסטגרם</a>
+ <p class="lic">רישיונות: <a href="a/LICENSE.txt">MIT</a></p></div>
+ <img src="../dashboard/a/logo.webp" loading="lazy" width="660" height="876" alt="רושינוביץ, אוטומציה לעסקים">
+</div></footer>
+<div class="sr" role="status" id="say"></div>
+
+<script>
+for(const b of document.querySelectorAll('[data-copy]'))b.onclick=async()=>{const p=document.getElementById(b.dataset.copy);
+ try{await navigator.clipboard.writeText(p.textContent);b.textContent='המשפט הועתק'}
+ catch{getSelection().selectAllChildren(p);b.textContent='המשפט מסומן, העתיקו אותו'}
+ document.getElementById('say').textContent=b.textContent;
+ setTimeout(()=>{b.textContent='העתקת המשפט';document.getElementById('say').textContent=''},2500)};
+</script>
+</body></html>
