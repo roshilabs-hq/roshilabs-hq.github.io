@@ -63,7 +63,7 @@ figure+figure figcaption{background:var(--orange);color:#1c0d02}
 /* קטנוע: תמונות לרוחב, זו מעל זו */
 .hero{background:linear-gradient(#b7a8f2,#f3b7dc 58%,#ffe0bd)}
 .pair{grid-template-columns:1fr}
-.more{margin:12px 0 4px}.word div>p+p{margin-top:12px}.lead p{margin:16px 0 0}
+.box li .more{margin:12px 0 4px}.word div>p+p{margin-top:12px}.lead p{margin:16px 0 0}
 .end h2+p{margin-bottom:22px}
 </style></head><body>
 
@@ -120,18 +120,18 @@ figure+figure figcaption{background:var(--orange);color:#1c0d02}
   <li class="word"><div>
    <span class="sign">0</span><h3 id="w0">הצעצוע</h3>
    <p><strong>מה זה עושה:</strong> בונה את נקודת ההתחלה, כדי שיהיה מה לשפר. מי שיש לו סצנה משלו מדלג.</p>
-   <div class="msg"><pre id="p0" tabindex="0" aria-labelledby="w0">תבנה סצנת three.js פשוטה בקובץ index.html אחד: שליח על קטנוע, הכול מקופסאות כתומות, עם ארגז משלוחים מאחור. הוא נוסע ישר ברחוב ארוך בעיר, בצהריים, עם שמש ושמיים תכולים. משני הצדדים שורת בניינים מקוביות לבנות, עד ארבע קומות. צבעים חלקים, בלי שלטים, בלי צללים ובלי טקסטורות. המצלמה נמוכה, מאחורי הקטנוע, ונוסעת איתו באותה זווית כל הזמן.</pre><div class="bar"><button data-copy="p0" aria-describedby="w0">העתקת המשפט</button></div></div>
+   <div class="msg"><pre id="p0" tabindex="0" aria-labelledby="w0">תבנה סצנת <span class="en">three.js</span> פשוטה בקובץ <span class="en">index.html</span> אחד: שליח על קטנוע, הכול מקופסאות כתומות, עם ארגז משלוחים מאחור. הוא נוסע ישר ברחוב ארוך בעיר, בצהריים, עם שמש ושמיים תכולים. משני הצדדים שורת בניינים מקוביות לבנות, עד ארבע קומות. צבעים חלקים, בלי שלטים, בלי צללים ובלי טקסטורות. המצלמה נמוכה, מאחורי הקטנוע, ונוסעת איתו באותה זווית כל הזמן.</pre><div class="bar"><button data-copy="p0" aria-describedby="w0">העתקת המשפט</button></div></div>
    <p><strong>מה רואים אחרי:</strong> קטנוע מקופסאות כתומות, בניינים מקוביות לבנות ושמש.</p></div></li>
   <li class="word"><div>
    <span class="sign">1</span><h3 id="w1"><span class="en" dir="ltr">High-Poly Models</span></h3>
    <p><strong>מה היא עושה:</strong> מחליפה קופסאות בצורות עם פרטים. Claude לא ימציא את הקטנוע, ולכן מצרפים לו את <span class="en">scooter.glb</span>.</p>
-   <div class="msg"><pre id="p1" tabindex="0" aria-labelledby="w1"><b class="en">High-poly models</b>: תחליף את הקטנוע והשליח במודל scooter.glb שבתיקייה. לבניינים תוסיף מרפסות, תריסים, מזגנים וחנויות בקומת הקרקע, עם פינות מעוגלות. בינתיים תצבע הכול באפור אחיד, כמו פלסטלינה, ותשמור בצד את החומרים המקוריים של המודל.</pre><div class="bar"><button data-copy="p1" aria-describedby="w1">העתקת המשפט</button></div></div>
+   <div class="msg"><pre id="p1" tabindex="0" aria-labelledby="w1"><b class="en">High-poly models</b>: תחליף את הקטנוע והשליח במודל <span class="en">scooter.glb</span> שבתיקייה. לבניינים תוסיף מרפסות, תריסים, מזגנים וחנויות בקומת הקרקע, עם פינות מעוגלות. בינתיים תצבע הכול באפור אחיד, כמו פלסטלינה, ותשמור בצד את החומרים המקוריים של המודל.</pre><div class="bar"><button data-copy="p1" aria-describedby="w1">העתקת המשפט</button></div></div>
    <p><strong>מה רואים אחרי:</strong> הכול אפור, אבל לקטנוע, לשליח ולבניינים יש צורה אמיתית.</p></div>
    <div class="pair"><figure><img src="a/00.webp" width="960" height="540" loading="lazy" alt="הרחוב לפני High-Poly Models"><figcaption>לפני</figcaption></figure><figure><img src="a/01.webp" width="960" height="540" loading="lazy" alt="הרחוב אחרי High-Poly Models"><figcaption>אחרי</figcaption></figure></div></li>
   <li class="word"><div>
    <span class="sign">2</span><h3 id="w2"><span class="en" dir="ltr">PBR Textures</span></h3>
    <p><strong>מה היא עושה:</strong> נותנת לכל משטח חומר: אספלט, בטון, ברזל, גומי.</p>
-   <div class="msg"><pre id="p2" tabindex="0" aria-labelledby="w2"><b class="en">PBR textures</b>: תחזיר לקטנוע ולשליח את החומרים המקוריים שלהם. לכביש ולקירות תוריד מ-polyhaven.com את הטקסטורות החינמיות asphalt_02 ו-concrete_wall_008, עם מפות צבע, normal ו-roughness. הקירות בהירים, הכביש יבש, והשמיים עכשיו אפורים ומעוננים. עדיין בלי שלטים.</pre><div class="bar"><button data-copy="p2" aria-describedby="w2">העתקת המשפט</button></div></div>
+   <div class="msg"><pre id="p2" tabindex="0" aria-labelledby="w2"><b class="en">PBR textures</b>: תחזיר לקטנוע ולשליח את החומרים המקוריים שלהם. לכביש ולקירות תוריד <span class="nb">מ-<span class="en">polyhaven.com</span></span> את הטקסטורות החינמיות <span class="en">asphalt_02</span> <span class="nb">ו-<span class="en">concrete_wall_008</span></span>, עם מפות צבע, normal <span class="nb">ו-<span class="en">roughness</span></span>. הקירות בהירים, הכביש יבש, והשמיים עכשיו אפורים ומעוננים. עדיין בלי שלטים.</pre><div class="bar"><button data-copy="p2" aria-describedby="w2">העתקת המשפט</button></div></div>
    <p><strong>מה רואים אחרי:</strong> במקום אפור אחיד יש אספלט, קירות, ברזל וגומי. הרחוב עדיין כבוי, וזה בסדר. המילה הבאה מדליקה אותו.</p></div>
    <div class="pair"><figure><img src="a/01.webp" width="960" height="540" loading="lazy" alt="הרחוב לפני PBR Textures"><figcaption>לפני</figcaption></figure><figure><img src="a/02.webp" width="960" height="540" loading="lazy" alt="הרחוב אחרי PBR Textures"><figcaption>אחרי</figcaption></figure></div></li>
   <li class="word"><div>
