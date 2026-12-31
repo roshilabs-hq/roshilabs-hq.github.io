@@ -1,16 +1,7 @@
-What the MIT licence in LICENSE covers: the code, the Blender scripts, PROMPT.txt
-and the 3D models (bike.glb, car.glb) made by AIUNIQreate.
+What the MIT licence in LICENSE.txt covers: the 3D model scooter.glb.
 It does not cover the AIUNIQreate name or logo.
 
-Changed files in this copy:
-- scooter.glb is derived from bike.glb: it is built by the kit's own Blender script
-  (bike.py), with the motorbike, rider and box replaced. Copyright AIUNIQreate for
-  the original parts, MIT licence, see LICENSE.
-- city-telaviv.js is derived from the kit's city.js, under the same licence.
-- car.glb is used unchanged.
-
-Third-party parts, under their own terms:
-- three.js, copyright three.js authors, MIT licence, https://github.com/mrdoob/three.js
-  (included inside neon-bike-ride.html)
-- Textures "asphalt_02" and "concrete_wall_008" from Poly Haven, CC0,
-  https://polyhaven.com/a/asphalt_02 and https://polyhaven.com/a/concrete_wall_008
+scooter.glb is a changed file. It is derived from bike.glb by AIUNIQreate:
+it is built by the kit's own Blender script (bike.py), with the motorbike,
+rider and box replaced. Copyright AIUNIQreate for the original parts,
+MIT licence, see LICENSE.txt.
