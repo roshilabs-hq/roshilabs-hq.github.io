@@ -1,0 +1,11 @@
+penalty.glb: third-party parts, under their own terms
+
+- Motion (the "kick" and "stand" animations):
+  The data used in this project was obtained from mocap.cs.cmu.edu.
+  The database was created with funding from NSF EIA-0196217.
+  Recording 11_01. BVH conversion by Bruce Hahne, no additional restrictions.
+  The motion data itself is not for sale, also not after conversion to another format.
+
+- The body and its proportions: MakeHuman base mesh, exported with MPFB, CC0.
+
+The kit, shoes, hair colour area and ball marker are our own work.

@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>שמונה מילים שבונות מחדש את הפנדל של 94</title>
+<meta name="description" content="&quot;תעשה שייראה אמיתי&quot; משאיר ל-Claude לנחש. כל מילה כאן אומרת לו לשנות דבר אחד. מתחילים מקוביות, ובסוף לוחצים על רווח והכדור עף מעל המשקוף.">
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:Karantina;font-weight:700;font-display:swap;src:url(../dashboard/a/karantina-he.woff2);unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:Karantina;font-weight:700;font-display:swap;src:url(../dashboard/a/karantina-la.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:Assistant;font-weight:400 800;font-display:swap;src:url(../dashboard/a/assistant-he.woff2);unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:Assistant;font-weight:400 800;font-display:swap;src:url(../dashboard/a/assistant-la.woff2);unicode-range:U+0000-00FF}
+:root{color-scheme:light;--ink:#1c2340;--sky:#8ed0f4;--orange:#ff5a0a;--teal:#12807d;--gold:#f3bd3a;--red:#c42f45;--navy:#1d3f7a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:18px/1.6 Assistant,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Karantina,Assistant,Arial,sans-serif;font-weight:700;margin:0;text-wrap:balance}
+h1{font-size:clamp(58px,11vw,128px);line-height:.86}
+h2{font-size:clamp(42px,6.4vw,72px);line-height:.95}
+h3{font-size:32px;line-height:1.05}
+p{margin:0 0 14px;max-width:62ch}ul,ol{margin:0;padding-inline-start:22px}li{margin-bottom:10px}
+img{display:block;max-width:100%;height:auto}
+.in{width:min(1120px,100% - 36px);margin-inline:auto}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+button,.btn{font:700 18px/1.2 Assistant,Arial,sans-serif;min-height:48px;padding:12px 22px;border:0;border-radius:12px;background:var(--orange);color:#1c0d02;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.top{display:flex;justify-content:space-between;align-items:center;padding-block:14px;font-weight:700}
+.top a{color:inherit;text-decoration:none;display:flex;align-items:center;gap:9px}.top svg{width:34px;height:34px}
+section{position:relative;padding-bottom:clamp(44px,7vw,84px)}
+section::before{content:"";display:block;height:62px;margin-bottom:clamp(26px,4vw,46px);background:repeating-linear-gradient(90deg,var(--c) 0 44px,#fff 44px 88px);-webkit-mask:linear-gradient(#000 0 0) top/100% 40px no-repeat,radial-gradient(circle 22px at 22px 0,#000 97%,#0000) bottom/44px 22px repeat-x;mask:linear-gradient(#000 0 0) top/100% 40px no-repeat,radial-gradient(circle 22px at 22px 0,#000 97%,#0000) bottom/44px 22px repeat-x;filter:drop-shadow(0 5px 4px #0003)}
+.sign{display:inline-block;background:var(--c);color:#fff;font:700 28px/1 Karantina,Arial,sans-serif;padding:7px 16px 8px;border-radius:7px;margin-bottom:12px}
+h2+p,h2+.two{margin-top:20px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px}
+.box{background:#fff;border-radius:18px;padding:22px}.box p:last-child{margin:0}
+.hero{background:linear-gradient(#5fb6ec,#a8dcf7 55%,#ffe9c4);overflow:hidden}
+.hero .txt{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:26px 40px;align-items:center;padding-block:clamp(14px,4vw,44px) clamp(36px,5vw,60px)}
+.hero p{font-size:20px;margin-top:20px}
+.get{--c:var(--orange);background:#fff3d6}.s1{--c:var(--teal);background:#d3f0ea}.s2{--c:var(--red);background:#ffdfe0}
+.en,.nb{white-space:nowrap}.en{unicode-bidi:isolate}
+.get .two{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.pay{background:var(--gold);border-radius:12px;padding:12px 14px;margin:12px 0 4px}
+a{color:inherit;text-underline-offset:3px}
+.box ol,.box ul{margin:0}.notes p{margin:16px 0 0}
+
+/* מילה: טקסט ומשפט, ולידם לפני ואחרי */
+.words{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:22px}
+.word{background:#fff;border-radius:18px;padding:22px;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px 34px;align-items:center}
+.word h3{font-size:clamp(28px,9.6vw,52px);line-height:1;margin-bottom:12px}.word .sign{min-width:46px;text-align:center}
+.word p{margin:0}
+.msg{background:var(--ink);color:#fff;border-radius:18px;overflow:hidden;margin:16px 0}
+.msg pre{margin:0;padding:18px;white-space:pre-wrap;overflow-wrap:anywhere;font:17px/1.6 Assistant,Arial,sans-serif}
+.msg b{color:var(--gold)}.msg :focus-visible{outline-color:var(--gold);outline-offset:-4px}
+.bar{padding:12px 18px;background:#2b3460}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:560px;width:100%;margin-inline:auto}
+figure{margin:0;position:relative}figure img{width:100%;border-radius:12px}
+figcaption{position:absolute;top:8px;inset-inline-start:8px;background:var(--ink);color:#fff;font-weight:700;font-size:16px;line-height:1.2;padding:4px 10px 5px;border-radius:7px}
+figure+figure figcaption{background:var(--orange);color:#1c0d02}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+.end{background:var(--orange);color:#1c0d02;padding:clamp(40px,7vw,80px) 0}
+.end .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:30px;align-items:center}
+.end img{border-radius:18px;width:min(100%,330px);margin-inline:auto}.end p{font-size:20px;margin-top:16px}
+.end .lic{font-size:16px}.lic a{display:inline-block;padding:10px 0}
+.end .btn{background:#1c0d02;color:#fff;margin-top:6px}
+@media(max-width:350px){a .en{font-size:15px}}
+@media(max-width:600px){section::before{height:50px}.word{padding:20px 16px}.bar button{width:100%}}
+/* פנדל: תמונות ביחס 4:3, זו מעל זו */
+.hero{background:linear-gradient(#8fcdf2,#d3edf8 55%,#b5df93)}.hero .pair{max-width:430px}
+.s3{--c:var(--navy);background:#dde7f7}.cred{display:block;text-align:right}
+.pair{grid-template-columns:1fr}
+.box li .more{margin:12px 0 4px}.word div>p+p{margin-top:12px}.lead p{margin:16px 0 0}
+.end h2+p{margin-bottom:22px}
+</style></head><body>
+
+<div class="hero">
+ <header class="top in"><a href="https://roshinovic.co.il"><svg viewBox="96 112 304 290" xmlns="http://www.w3.org/2000/svg"
+     aria-hidden="true">
+  
+  <g stroke-linecap="round" fill="none">
+    <g stroke="#2e2e33" stroke-width="30">
+      <line x1="150" y1="150" x2="150" y2="362"/>
+      <line x1="214" y1="150" x2="214" y2="362"/>
+      <line x1="278" y1="150" x2="278" y2="362"/>
+      <line x1="342" y1="150" x2="342" y2="362"/>
+    </g>
+    <line x1="118" y1="378" x2="378" y2="136" stroke="#c2261a" stroke-width="32"/>
+  </g>
+</svg>
+רושינוביץ</a></header>
+ <div class="txt in">
+  <div><h1>שמונה מילים שבונות מחדש את הפנדל של 94</h1>
+  <p>"תעשה שייראה אמיתי" משאיר <span class="nb">ל-<span class="en">Claude</span></span> לנחש. כל מילה כאן אומרת לו לשנות דבר אחד. מתחילים מקוביות, ובסוף לוחצים על רווח והכדור עף מעל המשקוף.</p></div>
+  <div class="pair"><figure><img src="a/00.webp" width="960" height="720" alt="אצטדיון מקוביות: דשא חלק, בועט מקוביות ויציע אפור ריק"><figcaption>לפני</figcaption></figure><figure><img src="a/07.webp" width="960" height="720" alt="אותה זווית אחרי שבע מילים: דשא מואר בשמש, שלטים, רשת בשער ויציע מלא"><figcaption>אחרי</figcaption></figure></div>
+ </div>
+</div>
+
+<main>
+<section class="get"><div class="in">
+ <h2>מה Claude עושה כאן</h2>
+ <div class="two">
+  <div class="box"><p>Claude כותב קוד (<span class="en">three.js</span>) שמציג אצטדיון בתלת-ממד בדפדפן. הוא לא מייצר סרטון.</p></div>
+  <div class="box"><p>גוף אנושי שרץ כמו אדם הוא לא ימציא. לכן מצרפים לו דמות מוכנה, עם ריצה ובעיטה שהוקלטו מאדם אמיתי. זה לא השחקן מהגמר.</p></div>
+  <div class="box"><p>את הדשא, השער, השלטים והקהל Claude בונה לבד.</p></div>
+  <div class="box"><p>התמונות כאן הן ממה שיצא לי עם המשפטים האלה, מתיקייה ריקה. הסצנה בסרטון מפורטת יותר, יש לה מראה של שידור ישן, והיא לא חלק מהמדריך. אצלכם האצטדיון ייצא קצת אחר, עם אותם שמונה שינויים.</p></div>
+ </div>
+</div></section>
+
+<section class="s1"><div class="in">
+ <h2>מה צריך</h2>
+ <div class="two">
+  <div class="box"><ol>
+   <li>מחשב עם <span class="en">Claude Code</span>. הדרך הפשוטה היא האפליקציה של Claude למחשב: <a href="https://claude.com/download"><span class="en">claude.com/download</span></a>, <span class="nb">ל-<span class="en">Windows</span></span> <span class="nb">ול-<span class="en">Mac</span></span>. צ'אט רגיל לא מספיק, כי צריך לשמור קבצים בתיקייה.<p class="pay"><strong>צריך מנוי בתשלום:</strong> חשבון חינם לא כולל את <span class="en">Claude Code</span>. המנוי הזול ביותר שכולל אותו הוא Pro, ב-20 דולר לחודש (נכון ל-31.12.2026). כל המשפטים כאן הורצו עם המודל <span class="en">Sonnet 5.6</span>.</p></li>
+   <li>תיקייה ריקה. באפליקציה לוחצים על הסמל <span class="en" dir="ltr">&lt;/&gt;</span> בראש תפריט הצד. מתחת לתיבת הכתיבה מוודאים שכתוב Local (המחשב שלכם), לוחצים על <span class="en">Start from scratch</span> שלידו, ובתחתית התפריט שנפתח בוחרים <span class="en">Open a folder</span> ואת התיקייה. שמות הכפתורים נכונים לאפליקציה <span class="nb">ב-<span class="en">Windows</span></span>, 31.12.2026.<p class="more"><span class="nb">כש-<span class="en">Claude</span></span> מבקש אישור לשנות קובץ או להריץ פקודה, קוראים ומאשרים.</p></li>
+   <li>הדמות עם התנועה, קובץ אחד בחינם: <a href="a/penalty.glb" download>להורדת <span class="en">penalty.glb</span></a>. לוחצים על הקישור, הקובץ יורד, ושמים אותו בתיקייה.</li>
+  </ol></div>
+  <div class="box"><p><strong>על מה נבדק:</strong> <span class="en">Windows 11</span>, דפדפן Chrome, כרטיס מסך <span class="en">GTX 1660 Ti</span>, 1.1.2027. במחשב בלי כרטיס מסך זה עלול להיות איטי. בהרצה האחרונה Claude עבד בסך הכול כ-9 דקות.</p></div>
+ </div>
+</div></section>
+
+<section class="s2"><div class="in">
+ <h2>שמונה המילים</h2>
+ <div class="lead"><p>מדביקים משפט אחד בכל פעם בתיבת ההודעה, לוחצים Enter, מחכים <span class="nb">ש-<span class="en">Claude</span></span> יסיים, ומרעננים את הדף עם <span class="en">Ctrl+F5</span> (<span class="nb">ב-<span class="en">Mac</span></span>: <span class="en">Cmd+Shift+R</span>). בלי הרענון ממשיכים לראות את הגרסה הקודמת. מסתכלים על התמונה, ורק אז ממשיכים. אם משהו לא יצא, אומרים <span class="nb">ל-<span class="en">Claude</span></span> במילים רגילות מה לא נראה טוב, ורק אז עוברים למילה הבאה.</p><p><strong>אם משהו לא מופיע בכלל:</strong> מרעננים שוב. אם זה לא עזר, לוחצים F12 בדפדפן, פותחים את הלשונית Console, מעתיקים את השורות האדומות ומדביקים <span class="nb">ל-<span class="en">Claude</span></span>. מוסיפים לו מה חסר, למשל "לא רואים את הקהל". שורה אדומה עם המילה favicon לא חשובה.</p><p>לא מדלגים ולא מחליפים סדר: השמש של מילה 6 מאירה את הקהל של מילה 5, והריצה של מילה 7 צריכה את הדמות של מילה 2.</p></div>
+ <ol class="words">
+  <li class="word"><div>
+   <span class="sign">0</span><h3 id="w0">הקוביות</h3>
+   <p><strong>מה זה עושה:</strong> בונה את נקודת ההתחלה, כדי שיהיה מה לשפר.</p>
+   <div class="msg"><pre id="p0" tabindex="0" aria-labelledby="w0">תבנה סצנת <span class="en">three.js</span> פשוטה בקובץ <span class="en">index.html</span> אחד, בתמונה ביחס 4:3: פנדל באצטדיון, כמו שרואים בטלוויזיה. המצלמה גבוהה ביציע הצדדי, 60 מטר מהמגרש ו-20 מטר מעליו, עם זום חזק, ולא זזה. הכדור בשליש השמאלי של התמונה, השער בצד ימין, ומאחורי השער יציע שעולה עד הקצה העליון של התמונה. הכול מקופסאות בצבעים אחידים, באור אפור ואחיד כמו ביום מעונן, בלי צללים ובלי טקסטורות. ארבע דמויות: בועט בחולצה כחולה, מכנסיים לבנים וגרביים כחולים, קפוא באמצע צעד, רגע לפני שהרגל הימנית נוגעת בכדור. שוער בירוק על קו השער. שופט באדום ושחור ליד הרחבה, וקוון באדום ושחור ליד השער. הכדור הוא קובייה לבנה, גדולה מכדור אמיתי כדי שיראו אותה, 11 מטר מהשער. השער בגודל אמיתי, מוטות לבנים עבים, בלי רשת. קווי הרחבה הם פסים לבנים עבים. בין המגרש ליציע שורה של לוחות צבעוניים חלקים, אחד מהם כתום. היציע הוא מדרגות אפורות ריקות. שום דבר לא זז.</pre><div class="bar"><button data-copy="p0" aria-describedby="w0">העתקת המשפט</button></div></div>
+   <p><strong>איך רואים את זה:</strong> <span class="nb">כש-<span class="en">Claude</span></span> מסיים, כותבים לו: "תריץ שרת מקומי ותפתח לי את הדף <span class="nb">ב-<span class="en">Chrome</span></span>. אם אתה לא יכול, תסביר לי צעד אחר צעד איך לפתוח אותו בעצמי." הדף נשאר פתוח עד הסוף. לחיצה כפולה על הקובץ לא תספיק ממילה 2 והלאה.</p>
+   <p><strong>מה רואים אחרי:</strong> מגרש ירוק וחלק, בועט מקוביות וקובייה לבנה לפני הרגל שלו.</p></div>
+   <div class="pair"><figure><img src="a/00.webp" width="960" height="720" loading="lazy" alt="האצטדיון מקוביות"></figure></div></li>
+  <li class="word"><div>
+   <span class="sign">1</span><h3 id="w1"><span class="en" dir="ltr">Grass Shader</span></h3>
+   <p><strong>מה היא עושה:</strong> מחשבת את צבע הדשא נקודה אחרי נקודה, במקום צבע אחד לכל המגרש.</p>
+   <div class="msg"><pre id="p1" tabindex="0" aria-labelledby="w1"><b class="en">Grass shader</b>: תחליף את המשטח הירוק בדשא שמחושב בשיידר: ירוק כהה ולא אחיד, עם פסי כיסוח בהירים וכהים, וכתמים שחוקים סביב נקודת הפנדל ומול השער. בלי גבעולים, כי המצלמה רחוקה. באותו שיידר תצייר את קווי המגרש, לבנים ודקים, ברוחב 12 סנטימטר ובמידות אמיתיות: הרחבה, רחבת השוער, קו השער, נקודת הפנדל והקשת של הרחבה. תמחק את הפסים העבים. האור נשאר אפור ואחיד, בלי צללים, ולכן גם הצבע של הדשא חלש, כמעט אפור. תשמור את עוצמת הצבע של הדשא במשתנה אחד, כי בהמשך היא תעלה.</pre><div class="bar"><button data-copy="p1" aria-describedby="w1">העתקת המשפט</button></div></div>
+   <p><strong>מה רואים אחרי:</strong> דשא עם פסים וקווים דקים. הוא כהה עכשיו, כמעט אפור, וזה בסדר. השמש מגיעה במילה 6.</p></div>
+   <div class="pair"><figure><img src="a/00.webp" width="960" height="720" loading="lazy" alt="האצטדיון לפני Grass Shader"><figcaption>לפני</figcaption></figure><figure><img src="a/01.webp" width="960" height="720" loading="lazy" alt="האצטדיון אחרי Grass Shader"><figcaption>אחרי</figcaption></figure></div></li>
+  <li class="word"><div>
+   <span class="sign">2</span><h3 id="w2"><span class="en" dir="ltr">Skinned Mesh</span></h3>
+   <p><strong>מה היא עושה:</strong> מחליפה את הקוביות בגוף עם שלד בפנים, כדי שיוכל לרוץ אחר כך.</p>
+   <div class="msg"><pre id="p2" tabindex="0" aria-labelledby="w2"><b class="en">Skinned mesh</b>: תחליף את ארבע הדמויות בדמות מהקובץ <span class="en">penalty.glb</span> שבתיקייה. יש לה שלד, אז תשכפל אותה עם <span class="en">SkeletonUtils.clone</span>. החומרים בקובץ נקראים shirt, shorts, socks, shoes, skin, hair. תשכפל גם אותם לכל דמות לפני שאתה צובע, אחרת כולם יוצאים באותו צבע. הבועט בחולצה כחולה, מכנסיים לבנים וגרביים כחולים, השוער בירוק, השופט והקוון בחולצה אדומה ובשחור. הבועט קפוא בתנועה kick, עשירית שנייה לפני הנגיעה בכדור. הנגיעה היא 1.5 שניות אחרי תחילת התנועה. תמקם אותו כך שהנקודה <span class="en">ball_spot</span> שבקובץ נמצאת בדיוק מתחת לכדור, ותסובב אותו לכיוון השער. בקובץ הוא בועט לכיוון מינוס Z. שלושת האחרים קפואים בתנועה stand, והשוער פונה אל הבועט. את הקובייה הלבנה תחליף בכדור עגול בגודל אמיתי, שמונח על הדשא.</pre><div class="bar"><button data-copy="p2" aria-describedby="w2">העתקת המשפט</button></div></div>
+   <p><strong>מה רואים אחרי:</strong> ארבעה אנשים קטנים במקום קוביות, וכדור עגול. הם קפואים, וזה בסדר. לא רואים אנשים? בודקים שהכתובת בדפדפן מתחילה <span class="nb">ב-<span class="en">http</span></span> ולא <span class="nb">ב-<span class="en">file</span></span>.</p></div>
+   <div class="pair"><figure><img src="a/01.webp" width="960" height="720" loading="lazy" alt="האצטדיון לפני Skinned Mesh"><figcaption>לפני</figcaption></figure><figure><img src="a/02.webp" width="960" height="720" loading="lazy" alt="האצטדיון אחרי Skinned Mesh"><figcaption>אחרי</figcaption></figure></div></li>
+  <li class="word"><div>
+   <span class="sign">3</span><h3 id="w3"><span class="en" dir="ltr">Procedural Geometry</span></h3>
+   <p><strong>מה היא עושה:</strong> בונה צורה מדויקת מתוך מספרים, בלי להוריד מודל.</p>
+   <div class="msg"><pre id="p3" tabindex="0" aria-labelledby="w3"><b class="en">Procedural geometry</b>: תבנה את השער מחדש בקוד. שני עמודים ומשקוף עגולים ולבנים, בקוטר 12 סנטימטר, והשער ברוחב 7.32 מטר ובגובה 2.44 מטר. מאחוריו רשת לבנה מחוטים דקים, שיורדת באלכסון מהמשקוף אל הדשא וסוגרת גם את הצדדים. הרשת שקופה למחצה, ורואים אותה גם מרחוק.</pre><div class="bar"><button data-copy="p3" aria-describedby="w3">העתקת המשפט</button></div></div>
+   <p><strong>מה רואים אחרי:</strong> במקום שלושה מוטות עבים יש שער דק עם רשת.</p></div>
+   <div class="pair"><figure><img src="a/02.webp" width="960" height="720" loading="lazy" alt="האצטדיון לפני Procedural Geometry"><figcaption>לפני</figcaption></figure><figure><img src="a/03.webp" width="960" height="720" loading="lazy" alt="האצטדיון אחרי Procedural Geometry"><figcaption>אחרי</figcaption></figure></div></li>
+  <li class="word"><div>
+   <span class="sign">4</span><h3 id="w4"><span class="en" dir="ltr">Texture Mapping</span></h3>
+   <p><strong>מה היא עושה:</strong> מלבישה ציור על משטח חלק.</p>
+   <div class="msg"><pre id="p4" tabindex="0" aria-labelledby="w4"><b class="en">Texture mapping</b>: תצייר כיתוב על הלוחות הצבעוניים שסביב המגרש, ותלביש אותו עליהם כטקסטורה. אותיות עבות וגדולות, כל לוח בצבע ובמילה אחרת: KICK OFF, STADIUM, PENALTY, FOOTBALL, GOAL. על הלוח הכתום תכתוב בעברית: אולי הפעם. תוודא שהעברית לא הפוכה, ושכל המילים נקראות מהמצלמה. בלי שמות ובלי סמלים של חברות אמיתיות.</pre><div class="bar"><button data-copy="p4" aria-describedby="w4">העתקת המשפט</button></div></div>
+   <p><strong>מה רואים אחרי:</strong> שלטים שאפשר לקרוא. במקום "אולי הפעם" אפשר לבקש את השם שלכם.</p></div>
+   <div class="pair"><figure><img src="a/03.webp" width="960" height="720" loading="lazy" alt="האצטדיון לפני Texture Mapping"><figcaption>לפני</figcaption></figure><figure><img src="a/04.webp" width="960" height="720" loading="lazy" alt="האצטדיון אחרי Texture Mapping"><figcaption>אחרי</figcaption></figure></div></li>
+  <li class="word"><div>
+   <span class="sign">5</span><h3 id="w5"><span class="en" dir="ltr">Crowd Impostors</span></h3>
+   <p><strong>מה היא עושה:</strong> ממלאת את היציע בתמונות שטוחות שנראות מרחוק כמו אנשים.</p>
+   <div class="msg"><pre id="p5" tabindex="0" aria-labelledby="w5"><b class="en">Crowd impostors</b>: תמלא את כל היציע בקהל. כל אדם הוא תמונה קטנה ושטוחה שפונה תמיד למצלמה. תצייר בעצמך כמה עשרות דמויות שונות, בחולצות לבנות וצבעוניות ובלי תווי פנים, ותפזר אלפים מהן בשורות, צפוף ובלי שתיראה חזרה. האור עוד אפור, אז הצבעים של הקהל עמומים, אבל כל אדם בולט על רקע המדרגות ורואים מיד שהיציע מלא. תשמור את הבהירות ואת עוצמת הצבע של הקהל בשני משתנים, כי בהמשך הן יעלו. בלי דגלים.</pre><div class="bar"><button data-copy="p5" aria-describedby="w5">העתקת המשפט</button></div></div>
+   <p><strong>מה רואים אחרי:</strong> יציע מלא. הצבעים עדיין עמומים, עד המילה הבאה.</p></div>
+   <div class="pair"><figure><img src="a/04.webp" width="960" height="720" loading="lazy" alt="האצטדיון לפני Crowd Impostors"><figcaption>לפני</figcaption></figure><figure><img src="a/05.webp" width="960" height="720" loading="lazy" alt="האצטדיון אחרי Crowd Impostors"><figcaption>אחרי</figcaption></figure></div></li>
+  <li class="word"><div>
+   <span class="sign">6</span><h3 id="w6"><span class="en" dir="ltr">Directional Light</span></h3>
+   <p><strong>מה היא עושה:</strong> מוסיפה אור שמגיע מכיוון אחד, כמו שמש, ואיתו צללים.</p>
+   <div class="msg"><pre id="p6" tabindex="0" aria-labelledby="w6"><b class="en">Directional light</b>: השמש יוצאת. תחליש את האור האפור, ותוסיף אור שמש חזק וחמים מכיוון אחד, גבוה ומעט מהצד. הוא מטיל על הדשא צל ארוך וחד של ארבע הדמויות, של הכדור ושל השער, והצל נראה היטב גם מהיציע. באותו זמן תעלה את עוצמת הצבע, לא רק את האור: הדשא עובר מירוק אפרפר לירוק חם וטבעי, לא זוהר, והקהל מתבהר ומקבל את הצבעים המלאים שלו. ההבדל בין לפני לאחרי צריך להיות ברור גם במסך של טלפון. שום דבר לא שרוף ללבן.</pre><div class="bar"><button data-copy="p6" aria-describedby="w6">העתקת המשפט</button></div></div>
+   <p><strong>מה רואים אחרי:</strong> כל האצטדיון מואר, ולכל אדם יש צל.</p></div>
+   <div class="pair"><figure><img src="a/05.webp" width="960" height="720" loading="lazy" alt="האצטדיון לפני Directional Light"><figcaption>לפני</figcaption></figure><figure><img src="a/06.webp" width="960" height="720" loading="lazy" alt="האצטדיון אחרי Directional Light"><figcaption>אחרי</figcaption></figure></div></li>
+  <li class="word"><div>
+   <span class="sign">7</span><h3 id="w7"><span class="en" dir="ltr">Motion Capture</span></h3>
+   <p><strong>מה היא עושה:</strong> מפעילה על הדמות תנועה שהוקלטה מאדם אמיתי.</p>
+   <div class="msg"><pre id="p7" tabindex="0" aria-labelledby="w7"><b class="en">Motion capture</b>: תפעיל על הבועט את התנועה kick מהקובץ. כשלוחצים על מקש הרווח הוא חוזר לתחילת הריצה, רץ אל הכדור במהירות אמיתית, וקופא שוב עשירית שנייה לפני הנגיעה. ההתקדמות אל הכדור כבר נמצאת בתוך התנועה, אז לא להזיז אותו בקוד. עדיין לא בועטים. הרגליים לא מחליקות על הדשא, והגוף לא קופץ ממקום למקום. השוער, השופט והקוון מקבלים את התנועה stand, כל אחד מתחיל ברגע אחר. המצלמה עדיין לא זזה.</pre><div class="bar"><button data-copy="p7" aria-describedby="w7">העתקת המשפט</button></div></div>
+   <p><strong>מה רואים אחרי:</strong> בתמונה כמעט שום דבר לא השתנה, כי נוספה רק תנועה. לוחצים על רווח: הבועט חוזר אחורה, רץ כמו אדם ונעצר רגע לפני הכדור. אם לא קורה כלום, לוחצים פעם אחת על התמונה ואז שוב על רווח.</p></div>
+   <div class="pair"><figure><img src="a/06.webp" width="960" height="720" loading="lazy" alt="האצטדיון לפני Motion Capture"><figcaption>לפני</figcaption></figure><figure><img src="a/07.webp" width="960" height="720" loading="lazy" alt="האצטדיון אחרי Motion Capture"><figcaption>אחרי</figcaption></figure></div></li>
+  <li class="word"><div>
+   <span class="sign">8</span><h3 id="w8"><span class="en" dir="ltr">Camera Tracking</span></h3>
+   <p><strong>מה היא עושה:</strong> נותנת למצלמה לעקוב אחרי הכדור, כמו צלם שעומד ביציע. בסרטון המצלמה זזה במסלול אחר. כאן היא פשוט עוקבת, ולכן התנועה אצלכם תהיה שונה.</p>
+   <div class="msg"><pre id="p8" tabindex="0" aria-labelledby="w8"><b class="en">Camera tracking</b>: עכשיו בועטים, והמצלמה עוקבת. כשלוחצים על מקש הרווח הבועט רץ ולא נעצר. הכדור יוצא בדיוק ברגע שכף הרגל נוגעת בו, עף חזק, בערך 90 קילומטר בשעה, ועובר כחצי מטר מעל המשקוף אל היציע. השוער נופל הצידה ונשאר על הדשא. המצלמה נשארת במקומה ביציע, אבל מסתובבת אחרי הכדור ומתקרבת בזום אל השער. התנועה שלה חלקה ומתחילה באיחור קטן, כמו צלם שמגיב. כשהכדור עובר את השער היא נעצרת, והשער ממלא בערך חצי מהתמונה. הכדור נשאר בתמונה עד שהוא נוחת בקהל. באוויר יש מאחוריו שובל לבן קצר, כדי שיראו אותו גם על רקע הקהל, והשובל נעלם כשהוא נוחת. לחיצה נוספת על רווח מחזירה הכול להתחלה.</pre><div class="bar"><button data-copy="p8" aria-describedby="w8">העתקת המשפט</button></div></div>
+   <p><strong>מה רואים אחרי:</strong> ריצה, בעיטה, והמצלמה הולכת עם הכדור. הוא עובר מעל המשקוף ונוחת בקהל, ושובל לבן מראה איפה הוא.</p></div>
+   <div class="pair"><figure><img src="a/07.webp" width="960" height="720" loading="lazy" alt="האצטדיון לפני Camera Tracking"><figcaption>לפני</figcaption></figure><figure><img src="a/08.webp" width="960" height="720" loading="lazy" alt="האצטדיון אחרי Camera Tracking"><figcaption>אחרי</figcaption></figure></div></li>
+ </ol>
+</div></section>
+
+<section class="s3"><div class="in">
+ <h2 id="wb">בונוס: ואם הפעם זה נכנס?</h2>
+ <div class="words"><div class="word"><div>
+   <p>זו לא מילה נוספת, רק סוף אחר. אחרי המילה האחרונה, להעתקה:</p>
+   <div class="msg"><pre id="pb" tabindex="0" aria-labelledby="wb">תשנה רק את הסוף: באותה ריצה ובאותה בעיטה, הכדור נכנס לפינה העליונה של השער, והרשת נמתחת ועוצרת אותו. הקהל קופץ.</pre><div class="bar"><button data-copy="pb" aria-describedby="wb">העתקת המשפט</button></div></div>
+   <p>לפעמים הכדור עובר לרגע דרך הרשת. אם זה קורה, כתבו <span class="nb">ל-<span class="en">Claude</span></span>: "הכדור עובר דרך הרשת, תתקן."</p></div>
+   <div class="pair"><figure><img src="a/08.webp" width="960" height="720" loading="lazy" alt="הכדור עף מעל המשקוף אל הקהל, ואחריו שובל לבן"><figcaption>לפני</figcaption></figure><figure><img src="a/09.webp" width="960" height="720" loading="lazy" alt="הכדור בפינה העליונה של השער, והרשת נמתחת"><figcaption>אחרי</figcaption></figure></div>
+ </div></div>
+</div></section>
+</main>
+
+<footer class="end"><div class="in">
+ <div><p>האצטדיון נשאר אצלכם בתיקייה. באותה דרך מחליפים את הצבעים ואת השלטים, ובונים פנדל אחר שאתם זוכרים. ספרו לי בתגובה לסרטון איזה בחרתם.</p>
+ <a class="btn" href="https://www.instagram.com/roshinovic.automation/">לעקוב באינסטגרם</a>
+ <p class="lic"><span class="cred" dir="ltr" lang="en">The motion data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF <span class="nb">EIA-0196217</span>.</span>את התנועה עצמה אסור למכור, גם לא בפורמט אחר.</p></div>
+ <img src="../dashboard/a/logo.webp" loading="lazy" width="660" height="876" alt="רושינוביץ, אוטומציה לעסקים">
+</div></footer>
+<div class="sr" role="status" id="say"></div>
+
+<script>
+for(const b of document.querySelectorAll('[data-copy]'))b.onclick=async()=>{const p=document.getElementById(b.dataset.copy);
+ try{await navigator.clipboard.writeText(p.textContent);b.textContent='המשפט הועתק'}
+ catch{getSelection().selectAllChildren(p);b.textContent='המשפט מסומן, העתיקו אותו'}
+ document.getElementById('say').textContent=b.textContent;
+ setTimeout(()=>{b.textContent='העתקת המשפט';document.getElementById('say').textContent=''},2500)};
+</script>
+</body></html>
