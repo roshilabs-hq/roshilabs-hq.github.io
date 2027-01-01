@@ -63,13 +63,15 @@ figure+figure figcaption{background:var(--orange);color:#1c0d02}
 /* פנדל: תמונות ביחס 4:3, זו מעל זו */
 .hero{background:linear-gradient(#8fcdf2,#d3edf8 55%,#b5df93)}.hero .pair{max-width:430px}
 .s3{--c:var(--navy);background:#dde7f7}.cred{display:block;text-align:right}
+.top>span{display:flex;align-items:center;gap:9px}
+.hero .txt>div:first-child{container-type:inline-size}h1{font-size:clamp(44px,20cqi,112px)}h1 span{display:block;white-space:nowrap}
 .pair{grid-template-columns:1fr}
 .box li .more{margin:12px 0 4px}.word div>p+p{margin-top:12px}.lead p{margin:16px 0 0}
 .end h2+p{margin-bottom:22px}
 </style></head><body>
 
 <div class="hero">
- <header class="top in"><a href="https://roshinovic.co.il"><svg viewBox="96 112 304 290" xmlns="http://www.w3.org/2000/svg"
+ <header class="top in"><span><svg viewBox="96 112 304 290" xmlns="http://www.w3.org/2000/svg"
      aria-hidden="true">
   
   <g stroke-linecap="round" fill="none">
@@ -82,9 +84,9 @@ figure+figure figcaption{background:var(--orange);color:#1c0d02}
     <line x1="118" y1="378" x2="378" y2="136" stroke="#c2261a" stroke-width="32"/>
   </g>
 </svg>
-רושינוביץ</a></header>
+רושינוביץ</span></header>
  <div class="txt in">
-  <div><h1>שמונה מילים שבונות מחדש את הפנדל של 94</h1>
+  <div><h1><span>שמונה מילים</span> <span>שבונות מחדש</span> <span>את הפנדל של 94</span></h1>
   <p>"תעשה שייראה אמיתי" משאיר <span class="nb">ל-<span class="en">Claude</span></span> לנחש. כל מילה כאן אומרת לו לשנות דבר אחד. מתחילים מקוביות, ובסוף לוחצים על רווח והכדור עף מעל המשקוף.</p></div>
   <div class="pair"><figure><img src="a/00.webp" width="960" height="720" alt="אצטדיון מקוביות: דשא חלק, בועט מקוביות ויציע אפור ריק"><figcaption>לפני</figcaption></figure><figure><img src="a/07.webp" width="960" height="720" alt="אותה זווית אחרי שבע מילים: דשא מואר בשמש, שלטים, רשת בשער ויציע מלא"><figcaption>אחרי</figcaption></figure></div>
  </div>
@@ -190,7 +192,6 @@ figure+figure figcaption{background:var(--orange);color:#1c0d02}
  <div><p>האצטדיון נשאר אצלכם בתיקייה. באותה דרך מחליפים את הצבעים ואת השלטים, ובונים פנדל אחר שאתם זוכרים. ספרו לי בתגובה לסרטון איזה בחרתם.</p>
  <a class="btn" href="https://www.instagram.com/roshinovic.automation/">לעקוב באינסטגרם</a>
  <p class="lic"><span class="cred" dir="ltr" lang="en">The motion data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF <span class="nb">EIA-0196217</span>.</span>את התנועה עצמה אסור למכור, גם לא בפורמט אחר.</p></div>
- <img src="../dashboard/a/logo.webp" loading="lazy" width="660" height="876" alt="רושינוביץ, אוטומציה לעסקים">
 </div></footer>
 <div class="sr" role="status" id="say"></div>
 
